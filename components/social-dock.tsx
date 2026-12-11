@@ -1,14 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import {
-  AnimatePresence,
-  MotionValue,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Mail, Phone } from "lucide-react";
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -40,100 +33,73 @@ interface DockItemData {
   label: string;
   href: string;
   external?: boolean;
-  accent: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 const dockItems: DockItemData[] = [
   {
     id: "github",
-    label: "GitHub · @MisaqArtist7",
+    label: "GitHub",
     href: "https://github.com/MisaqArtist7",
     external: true,
-    accent: "group-hover:border-white/35 group-hover:text-white",
     icon: GitHubIcon,
   },
   {
     id: "linkedin",
-    label: "LinkedIn · Misaq Babakhani",
+    label: "LinkedIn",
     href: "https://www.linkedin.com/in/misaq-babakhani-58abb9426/",
     external: true,
-    accent: "group-hover:border-[#3B82F6]/60 group-hover:text-[#60A5FA]",
     icon: LinkedInIcon,
   },
   {
     id: "telegram",
-    label: "Telegram · @misiartist",
+    label: "Telegram",
     href: "https://t.me/misiartist",
     external: true,
-    accent: "group-hover:border-[#38BDF8]/60 group-hover:text-[#38BDF8]",
     icon: TelegramIcon,
   },
   {
     id: "email",
-    label: "misaqbabakhani777@gmail.com",
+    label: "Gmail",
     href: "mailto:misaqbabakhani777@gmail.com",
-    accent: "group-hover:border-[#E0234E]/60 group-hover:text-[#FF3366]",
     icon: Mail,
   },
 ];
 
-function DockIconItem({
-  item,
-  mouseY,
-}: {
-  item: DockItemData;
-  mouseY: MotionValue<number>;
-}) {
-  const ref = useRef<HTMLAnchorElement>(null);
+function UbuntuDockItem({ item }: { item: DockItemData }) {
   const [hovered, setHovered] = useState(false);
-
-  const distance = useTransform(mouseY, (val) => {
-    const bounds = ref.current?.getBoundingClientRect() ?? { y: 0, height: 0 };
-    return val - bounds.y - bounds.height / 2;
-  });
-
-  const sizeSync = useTransform(distance, [-110, 0, 110], [42, 56, 42]);
-  const size = useSpring(sizeSync, {
-    mass: 0.12,
-    stiffness: 220,
-    damping: 16,
-  });
-
   const Icon = item.icon;
 
   return (
-    <div className="relative flex items-center">
-      {/* Left Linux-Dock Active/Hover Indicator Pip */}
+    <div className="relative flex items-center justify-center">
+      {/* Ubuntu Left Indicator Dot */}
       <span
-        className={`absolute -left-1.5 h-1.5 w-1.5 rounded-full bg-[#E0234E] shadow-[0_0_8px_#E0234E] transition-all duration-200 ${
+        className={`pointer-events-none absolute -left-1 h-1.5 w-1.5 rounded-full bg-[#E0234E] transition-all duration-150 ${
           hovered ? "opacity-100 scale-100" : "opacity-0 scale-50"
         }`}
       />
 
-      <motion.a
-        ref={ref}
+      <a
         href={item.href}
         target={item.external ? "_blank" : undefined}
         rel={item.external ? "noreferrer" : undefined}
         aria-label={item.label}
-        style={{ width: size, height: size }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className={`group relative flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-white/75 backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.4)] transition-colors duration-200 hover:bg-white/[0.12] ${item.accent}`}
+        className="flex h-11 w-11 items-center justify-center rounded-xl bg-transparent text-white/75 transition-colors duration-150 hover:bg-white/[0.14] hover:text-white active:bg-white/20"
       >
-        <Icon className="h-[46%] w-[46%] transition-transform duration-200 group-hover:scale-110" />
-      </motion.a>
+        <Icon className="h-5 w-5" />
+      </a>
 
-      {/* Linux Dock Tooltip Pill to the Right */}
+      {/* Ubuntu-Style Tooltip Pill on the Right */}
       <AnimatePresence>
         {hovered && (
           <motion.div
-            initial={{ opacity: 0, x: -6, scale: 0.95 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: -6, scale: 0.95 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className="pointer-events-none absolute left-full ml-3.5 whitespace-nowrap rounded-lg bg-[#111114]/95 border border-white/15 px-3 py-1.5 font-mono text-xs text-white shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md"
+            initial={{ opacity: 0, x: -4 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -4 }}
+            transition={{ duration: 0.14, ease: "easeOut" }}
+            className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-lg bg-[#1C1C1F]/95 border border-white/10 px-3 py-1 text-xs font-medium text-white shadow-[0_6px_20px_rgba(0,0,0,0.6)] backdrop-blur-md"
           >
             {item.label}
           </motion.div>
@@ -144,65 +110,55 @@ function DockIconItem({
 }
 
 export function SocialDock() {
-  const mouseY = useMotionValue(Infinity);
   const [phoneHovered, setPhoneHovered] = useState(false);
 
   return (
     <>
-      {/* Left Linux-Style Vertical Social Dock */}
+      {/* Fixed-Width Ubuntu-Style Vertical Social Dock */}
       <motion.aside
         aria-label="Social Media Dock"
-        initial={{ opacity: 0, x: -24 }}
+        initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-        onMouseMove={(e) => mouseY.set(e.clientY)}
-        onMouseLeave={() => mouseY.set(Infinity)}
-        className="hidden sm:flex fixed left-3.5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5 rounded-2xl bg-black/55 backdrop-blur-xl border border-white/12 px-2.5 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)]"
+        transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
+        className="hidden sm:flex fixed left-3 top-1/2 -translate-y-1/2 z-40 w-14 flex-col items-center gap-1.5 rounded-2xl bg-[#161619]/80 backdrop-blur-xl border border-white/10 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
       >
-        {/* Top subtle Linux workspace dot indicator */}
-        <div className="mb-0.5 flex flex-col items-center gap-1">
-          <span className="h-1 w-4 rounded-full bg-white/20" />
-        </div>
-
         {dockItems.map((item) => (
-          <DockIconItem key={item.id} item={item} mouseY={mouseY} />
+          <UbuntuDockItem key={item.id} item={item} />
         ))}
       </motion.aside>
 
       {/* Bottom-Left Floating Phone Call Button */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.85, y: 16 }}
+        initial={{ opacity: 0, scale: 0.9, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.45, ease: "easeOut" }}
-        className="fixed bottom-5 left-4 sm:bottom-6 sm:left-4 z-40 flex items-center"
+        transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
+        className="fixed bottom-5 left-3 sm:bottom-6 sm:left-3 z-40 flex items-center"
       >
         <a
           href="tel:+989302340279"
           aria-label="Call Misaq Babakhani: 09302340279"
           onMouseEnter={() => setPhoneHovered(true)}
           onMouseLeave={() => setPhoneHovered(false)}
-          className="group relative flex h-13 w-13 items-center justify-center rounded-2xl bg-linear-to-br from-[#FF3366] to-[#B8143A] text-white border border-white/20 shadow-[0_0_28px_rgba(224,35,78,0.55),0_10px_30px_rgba(0,0,0,0.65)] transition-all duration-300 hover:scale-108 hover:shadow-[0_0_38px_rgba(255,51,102,0.85)]"
+          className="group relative flex h-14 w-14 items-center justify-center rounded-2xl bg-[#161619]/85 hover:bg-[#E0234E] text-white border border-white/12 hover:border-[#FF3366]/60 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-colors duration-200"
         >
-          {/* Ambient Pulse Halo */}
-          <span className="pointer-events-none absolute -inset-1 rounded-2xl bg-[#E0234E]/35 blur-md transition-opacity duration-300 group-hover:opacity-100 opacity-70 animate-pulse" />
-
-          <Phone className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+          <span className="pointer-events-none absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#E0234E] group-hover:bg-white shadow-[0_0_8px_#E0234E]" />
+          <Phone className="h-5 w-5 text-white/85 group-hover:text-white transition-colors" />
         </a>
 
         {/* Sliding Phone Number Pill on Hover */}
         <AnimatePresence>
           {phoneHovered && (
             <motion.div
-              initial={{ opacity: 0, x: -8, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -8, scale: 0.95 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              className="pointer-events-none ml-3 whitespace-nowrap rounded-xl bg-[#111114]/95 border border-[#E0234E]/45 px-3.5 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.75)] backdrop-blur-md"
+              initial={{ opacity: 0, x: -6 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -6 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className="pointer-events-none ml-3 whitespace-nowrap rounded-xl bg-[#1C1C1F]/95 border border-white/12 px-3.5 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.7)] backdrop-blur-md"
             >
-              <p className="text-[11px] font-semibold text-white leading-none">
+              <p className="text-[11px] font-medium text-white/70 leading-none">
                 Direct Call
               </p>
-              <p className="mt-1 font-mono text-xs text-[#FF6B8B] leading-none">
+              <p className="mt-1 font-mono text-xs font-semibold text-white leading-none">
                 0930 234 0279
               </p>
             </motion.div>
