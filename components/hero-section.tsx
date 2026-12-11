@@ -78,7 +78,7 @@ export function HeroSection() {
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative mx-auto w-full min-h-[82vh] sm:min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] flex flex-col justify-between px-6 sm:px-14 py-6 sm:py-9"
+        className="relative mx-auto w-full min-h-[82vh] sm:min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/8 flex flex-col justify-between px-6 sm:px-14 py-6 sm:py-9"
         style={{
           backgroundColor: "#080204",
         }}
@@ -214,7 +214,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative z-10 mx-auto w-full max-w-[1240px] flex items-center justify-between rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-6 sm:px-8 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+          className="relative z-10 mx-auto w-full max-w-310 flex items-center justify-between rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-6 sm:px-8 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
         >
           {/* Logotype */}
           <a
@@ -278,14 +278,14 @@ export function HeroSection() {
         </motion.header>
 
         {/* Main Hero Content + Portrait */}
-        <div className="relative z-10 my-auto mx-auto w-full max-w-[1520px] py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+        <div className="relative z-10 my-auto mx-auto w-full max-w-380 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
           {/* Left: Copy & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05, ease: "easeOut" }}
-              className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.06] border border-white/10 px-4 py-1.5 backdrop-blur-sm"
+              className="inline-flex items-center gap-2.5 rounded-full bg-white/6 border border-white/10 px-4 py-1.5 backdrop-blur-sm"
             >
               <span className="h-2 w-2 rounded-full bg-[#E0234E] shadow-[0_0_10px_#E0234E]" />
               <span className="font-mono text-xs sm:text-[13px] text-white/80">
@@ -331,7 +331,7 @@ export function HeroSection() {
                 href="https://github.com"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 px-7 text-[15px] font-medium text-white/90 backdrop-blur-sm transition-all duration-200 hover:bg-white/[0.12] hover:border-white/20 hover:-translate-y-0.5"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-white/6 border border-white/10 px-7 text-[15px] font-medium text-white/90 backdrop-blur-sm transition-all duration-200 hover:bg-white/12 hover:border-white/20 hover:-translate-y-0.5"
               >
                 GitHub
               </a>
@@ -345,9 +345,9 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="group relative w-full max-w-[320px] sm:max-w-[360px] aspect-[4/5] rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:-translate-y-1">
+            <div className="group relative w-full max-w-[320px] sm:max-w-90 aspect-4/5 rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:-translate-y-1">
               {/* Subtle crimson aura behind/around frame */}
-              <div className="pointer-events-none absolute -inset-1 rounded-[30px] bg-gradient-to-tr from-[#E0234E]/25 via-transparent to-white/10 opacity-70" />
+              <div className="pointer-events-none absolute -inset-1 rounded-[30px] bg-linear-to-tr from-[#E0234E]/25 via-transparent to-white/10 opacity-70" />
 
               <Image
                 src="/images/misaq babakhani.JPG"
@@ -359,7 +359,7 @@ export function HeroSection() {
               />
 
               {/* Dark crimson vignette so portrait blends into the dark hero */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080204]/90 via-[#080204]/15 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#080204]/90 via-[#080204]/15 to-transparent" />
 
               {/* Bottom Glass Badge */}
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl bg-black/55 backdrop-blur-md border border-white/10 px-4 py-3">
