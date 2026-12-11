@@ -127,15 +127,19 @@
   html {
     @apply font-sans;
   }
-  html[dir="rtl"] body {
-    font-family: var(--font-vazirmatn), var(--font-plus-jakarta), sans-serif;
-  }
-  html[dir="rtl"] .font-mono {
-    font-family: var(--font-vazirmatn), var(--font-jetbrains-mono), monospace;
-  }
-  html[dir="rtl"] .font-code {
-    font-family: var(--font-jetbrains-mono), monospace;
-  }
+}
+
+/* Enforce Vazirmatn across all elements (including .font-mono utilities) in Persian RTL mode */
+html[dir="rtl"],
+html[dir="rtl"] body,
+html[dir="rtl"] *:not([data-logo]):not([data-logo] *) {
+  font-family: var(--font-vazirmatn), sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] [data-logo],
+html[dir="rtl"] [data-logo] * {
+  font-family: var(--font-plus-jakarta), sans-serif !important;
 }
 
 @keyframes wave-flow-rtl {

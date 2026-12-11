@@ -1,6 +1,7 @@
 export function MisaqLogo({ className = "" }: { className?: string }) {
   return (
     <span
+      data-logo="true"
       className={`inline-flex items-baseline select-none text-[16px] sm:text-[17px] tracking-[-0.02em] leading-none ${className}`}
     >
       <span className="font-bold text-white">misaq</span>
