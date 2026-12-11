@@ -33,14 +33,13 @@ const navLinks = [
   { id: "home", label: "Home", href: "/" },
   { id: "projects", label: "Projects", href: "/#projects" },
   { id: "skills", label: "Skills", href: "/skills" },
-  { id: "about", label: "About", href: "/#about" },
-  { id: "contact", label: "Contact", href: "/#contact" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
 
 export function Navbar({
   activePage = "home",
 }: {
-  activePage?: "home" | "skills";
+  activePage?: "home" | "skills" | "contact";
 }) {
   return (
     <motion.header

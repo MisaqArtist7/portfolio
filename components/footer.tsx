@@ -11,7 +11,7 @@ const footerColumns = [
       { label: "Home", href: "/" },
       { label: "Projects", href: "/#projects" },
       { label: "Skills & Resume", href: "/skills" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
@@ -40,8 +40,8 @@ const footerColumns = [
     title: "Direct Contact",
     links: [
       { label: "+98 930 234 0279", href: "tel:+989302340279" },
-      { label: "7+ Years Experience", href: "/skills" },
-      { label: "Available for Work", href: "mailto:misaqbabakhani777@gmail.com" },
+      { label: "Office Location & Map", href: "/contact" },
+      { label: "Available for Work", href: "/contact" },
     ],
   },
 ];
