@@ -27,16 +27,20 @@ const footerColumns = [
     title: "Socials",
     links: [
       { label: "Github", href: "https://github.com/MisaqArtist7", external: true },
-      { label: "LinkedIn", href: "https://linkedin.com", external: true },
-      { label: "X (Twitter)", href: "https://x.com", external: true },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/misaq-babakhani-58abb9426/",
+        external: true,
+      },
+      { label: "Telegram (@misiartist)", href: "https://t.me/misiartist", external: true },
       { label: "Direct Email", href: "mailto:misaqbabakhani777@gmail.com" },
     ],
   },
   {
-    title: "About",
+    title: "Direct Contact",
     links: [
+      { label: "+98 930 234 0279", href: "tel:+989302340279" },
       { label: "7+ Years Experience", href: "/skills" },
-      { label: "Architecture & APIs", href: "/skills" },
       { label: "Available for Work", href: "mailto:misaqbabakhani777@gmail.com" },
     ],
   },
