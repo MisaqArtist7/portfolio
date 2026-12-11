@@ -233,7 +233,7 @@ export function HeroSection() {
                 View projects
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/MisaqArtist7"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-12 items-center justify-center rounded-xl bg-white/6 border border-white/10 px-7 text-[15px] font-medium text-white/90 backdrop-blur-sm transition-all duration-200 hover:bg-white/12 hover:border-white/20 hover:-translate-y-0.5"

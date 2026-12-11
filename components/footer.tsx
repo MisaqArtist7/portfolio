@@ -26,7 +26,7 @@ const footerColumns = [
   {
     title: "Socials",
     links: [
-      { label: "Github", href: "https://github.com", external: true },
+      { label: "Github", href: "https://github.com/MisaqArtist7", external: true },
       { label: "LinkedIn", href: "https://linkedin.com", external: true },
       { label: "X (Twitter)", href: "https://x.com", external: true },
       { label: "Direct Email", href: "mailto:misaqbabakhani777@gmail.com" },
