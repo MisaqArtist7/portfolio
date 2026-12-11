@@ -101,7 +101,7 @@ function SkillCard({
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.15 + index * 0.08, ease: "easeOut" }}
-      className="group relative rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 backdrop-blur-sm overflow-hidden transition-colors duration-300 hover:border-[#E0234E]/40"
+      className="group relative rounded-3xl border border-white/10 bg-white/3 p-6 sm:p-8 backdrop-blur-sm overflow-hidden transition-colors duration-300 hover:border-[#E0234E]/40"
     >
       <motion.div
         className="pointer-events-none absolute inset-0"
@@ -139,7 +139,7 @@ export function SkillsView() {
   return (
     <main className="w-full bg-black text-white px-2 sm:px-3 pt-2 sm:pt-3 pb-10">
       <div
-        className="relative mx-auto w-full min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] px-6 sm:px-14 py-6 sm:py-9"
+        className="relative mx-auto w-full min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/8 px-6 sm:px-14 py-6 sm:py-9"
         style={{ backgroundColor: "#080204" }}
       >
         {/* Crimson Ambient Corner Glows */}
