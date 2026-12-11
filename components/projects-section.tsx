@@ -2,95 +2,25 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
   useMotionTemplate,
   useMotionValue,
 } from "motion/react";
-import { ArrowUpRight, Globe } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Globe } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLanguage } from "@/lib/i18n";
+import {
+  projectMetas,
+  type ProjectCategory,
+  type ProjectMeta,
+} from "@/lib/projects";
 
-type ProjectCategory = "all" | "global" | "platforms";
+const MAX_HOME_PROJECTS = 9;
 
-interface ProjectMeta {
-  id: string;
-  index: string;
-  domain: string;
-  url: string;
-  thumbnail: string;
-  category: Exclude<ProjectCategory, "all">;
-}
-
-const projectMetas: ProjectMeta[] = [
-  {
-    id: "ecrano",
-    index: "01",
-    domain: "ecrano.ir",
-    url: "https://ecrano.ir/",
-    thumbnail: "/projects/ecrano.png",
-    category: "platforms",
-  },
-  {
-    id: "schmitz-global",
-    index: "02",
-    domain: "schmitzglobal.com",
-    url: "https://schmitzglobal.com/",
-    thumbnail: "/projects/schmitz-global.png",
-    category: "global",
-  },
-  {
-    id: "bastex",
-    index: "03",
-    domain: "bastextile.com",
-    url: "https://bastextile.com/en",
-    thumbnail: "/projects/bastex.png",
-    category: "global",
-  },
-  {
-    id: "izhab",
-    index: "04",
-    domain: "izhab.org",
-    url: "https://izhab.org/en",
-    thumbnail: "/projects/izhab.png",
-    category: "global",
-  },
-  {
-    id: "walmart-mussel",
-    index: "05",
-    domain: "walmartmussel.com",
-    url: "https://walmartmussel.com/en",
-    thumbnail: "/projects/walmart-mussel.png",
-    category: "global",
-  },
-  {
-    id: "smart-electric",
-    index: "06",
-    domain: "smart-electric.ir",
-    url: "https://smart-electric.ir/",
-    thumbnail: "/projects/smart-electric.png",
-    category: "platforms",
-  },
-  {
-    id: "dr-motaghedi",
-    index: "07",
-    domain: "dr-motaghedi.ir",
-    url: "https://dr-motaghedi.ir/",
-    thumbnail: "/projects/dr-motaghedi.png",
-    category: "platforms",
-  },
-  {
-    id: "totoroo",
-    index: "08",
-    domain: "totoroo.ir",
-    url: "https://totoroo.ir/",
-    thumbnail: "/projects/totoroo.png",
-    category: "platforms",
-  },
-];
-
-function ProjectCard({
+export function ProjectCard({
   meta,
   idx,
 }: {
@@ -234,6 +164,7 @@ function ProjectCard({
 export function ProjectsSection() {
   const { t, isRtl } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>("all");
+  const MoreArrow = isRtl ? ArrowLeft : ArrowRight;
 
   const filters: { id: ProjectCategory; label: string }[] = [
     { id: "all", label: t.projects.filters.all },
@@ -241,10 +172,11 @@ export function ProjectsSection() {
     { id: "platforms", label: t.projects.filters.platforms },
   ];
 
-  const filteredProjects =
+  const filteredProjects = (
     activeFilter === "all"
       ? projectMetas
-      : projectMetas.filter((p) => p.category === activeFilter);
+      : projectMetas.filter((p) => p.category === activeFilter)
+  ).slice(0, MAX_HOME_PROJECTS);
 
   return (
     <section
@@ -293,7 +225,11 @@ export function ProjectsSection() {
                   {isActive && (
                     <motion.span
                       layoutId="projectFilterPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
                       className="absolute inset-0 rounded-xl bg-[#E0234E]/20 border border-[#E0234E]/50 shadow-[0_0_20px_rgba(224,35,78,0.25)]"
                     />
                   )}
@@ -304,7 +240,7 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Projects Grid */}
+        {/* Projects Grid (capped at 9 on homepage) */}
         <motion.div
           layout
           className="mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
@@ -315,6 +251,17 @@ export function ProjectsSection() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* View More Projects CTA -> /projects */}
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/projects"
+            className="group inline-flex h-12 items-center gap-2.5 rounded-2xl bg-white/[0.05] border border-white/12 px-7 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-[#E0234E] hover:border-[#FF3366] hover:shadow-[0_0_30px_rgba(224,35,78,0.45)] hover:-translate-y-0.5"
+          >
+            <span>{t.projects.viewMore}</span>
+            <MoreArrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+          </Link>
+        </div>
       </div>
     </section>
   );
