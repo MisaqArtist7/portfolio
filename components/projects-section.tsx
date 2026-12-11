@@ -33,8 +33,16 @@ const projectMetas: ProjectMeta[] = [
     category: "platforms",
   },
   {
-    id: "bastex",
+    id: "schmitz-global",
     index: "02",
+    domain: "schmitzglobal.com",
+    url: "https://schmitzglobal.com/",
+    thumbnail: "/projects/schmitz-global.png",
+    category: "global",
+  },
+  {
+    id: "bastex",
+    index: "03",
     domain: "bastextile.com",
     url: "https://bastextile.com/en",
     thumbnail: "/projects/bastex.png",
@@ -42,7 +50,7 @@ const projectMetas: ProjectMeta[] = [
   },
   {
     id: "izhab",
-    index: "03",
+    index: "04",
     domain: "izhab.org",
     url: "https://izhab.org/en",
     thumbnail: "/projects/izhab.png",
@@ -50,7 +58,7 @@ const projectMetas: ProjectMeta[] = [
   },
   {
     id: "walmart-mussel",
-    index: "04",
+    index: "05",
     domain: "walmartmussel.com",
     url: "https://walmartmussel.com/en",
     thumbnail: "/projects/walmart-mussel.png",
@@ -58,7 +66,7 @@ const projectMetas: ProjectMeta[] = [
   },
   {
     id: "smart-electric",
-    index: "05",
+    index: "06",
     domain: "smart-electric.ir",
     url: "https://smart-electric.ir/",
     thumbnail: "/projects/smart-electric.png",
@@ -66,7 +74,7 @@ const projectMetas: ProjectMeta[] = [
   },
   {
     id: "dr-motaghedi",
-    index: "06",
+    index: "07",
     domain: "dr-motaghedi.ir",
     url: "https://dr-motaghedi.ir/",
     thumbnail: "/projects/dr-motaghedi.png",
@@ -74,7 +82,7 @@ const projectMetas: ProjectMeta[] = [
   },
   {
     id: "totoroo",
-    index: "07",
+    index: "08",
     domain: "totoroo.ir",
     url: "https://totoroo.ir/",
     thumbnail: "/projects/totoroo.png",

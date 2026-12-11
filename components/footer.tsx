@@ -51,7 +51,7 @@ export function Footer() {
       title: t.footer.columns.navigation,
       links: [
         { label: t.footer.links.home, href: "/" },
-        { label: t.footer.links.projects, href: "/#projects" },
+        { label: t.footer.links.projects, href: "/projects" },
         { label: t.footer.links.skillsResume, href: "/skills" },
         { label: t.footer.links.contact, href: "/contact" },
       ],

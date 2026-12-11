@@ -57,6 +57,10 @@ export interface Dictionary {
     };
     liveStatus: string;
     visitWebsite: string;
+    viewMore: string;
+    allProjectsHeading: string;
+    allProjectsSubheading: string;
+    backHome: string;
     items: Record<string, ProjectTranslation>;
   };
   skills: {
@@ -167,12 +171,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
       subheading:
         "A curated selection of international B2B platforms, SaaS systems, e-commerce stores, and custom web applications shipped to production.",
       filters: {
-        all: "All Works (7)",
+        all: "All Works (8)",
         global: "International & B2B",
         platforms: "SaaS, E-Commerce & Apps",
       },
       liveStatus: "Live in Production",
       visitWebsite: "Visit Website",
+      viewMore: "View More Projects",
+      allProjectsHeading: "All Projects",
+      allProjectsSubheading:
+        "Complete archive of international B2B portals, SaaS platforms, e-commerce stores, and bespoke web systems.",
+      backHome: "Back to Home",
       items: {
         ecrano: {
           title: "Ecrano Platform",
@@ -180,6 +189,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
           description:
             "Smart Out-of-Home (OOH) advertising automation & reservation SaaS featuring live interactive billboard maps, availability calendars, instant pricing quotes, and AI assistance.",
           tags: ["Interactive GIS Map", "SaaS Automation", "Fullstack", "AI Assistant"],
+        },
+        "schmitz-global": {
+          title: "SCHMITZ Global",
+          badge: "International Trade · Supply Chain",
+          description:
+            "Trilingual (TR/EN/DE) international trade and supply-chain platform connecting global industrial enterprises with strategic sourcing, machinery, and cross-border logistics.",
+          tags: ["Next.js", "Trilingual (TR/EN/DE)", "Global B2B", "Supply Chain"],
         },
         bastex: {
           title: "Bastex Textile",
@@ -386,12 +402,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
       subheading:
         "Eine kuratierte Auswahl an internationalen B2B-Plattformen, SaaS-Systemen, E-Commerce-Shops und maßgeschneiderten Webanwendungen im Produktiveinsatz.",
       filters: {
-        all: "Alle Projekte (7)",
+        all: "Alle Projekte (8)",
         global: "International & B2B",
         platforms: "SaaS, E-Commerce & Apps",
       },
       liveStatus: "Live in Produktion",
       visitWebsite: "Website besuchen",
+      viewMore: "Mehr Projekte ansehen",
+      allProjectsHeading: "Alle Projekte",
+      allProjectsSubheading:
+        "Vollständiges Archiv internationaler B2B-Portale, SaaS-Plattformen, E-Commerce-Shops und individueller Websysteme.",
+      backHome: "Zurück zur Startseite",
       items: {
         ecrano: {
           title: "Ecrano Plattform",
@@ -399,6 +420,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
           description:
             "Intelligente SaaS-Plattform für Außenwerbung (OOH) mit interaktiver Live-Werbetafelkarte, Verfügbarkeitskalender, Sofort-Angeboten und KI-Assistent.",
           tags: ["Interaktive GIS-Karte", "SaaS-Automatisierung", "Fullstack", "KI-Assistent"],
+        },
+        "schmitz-global": {
+          title: "SCHMITZ Global",
+          badge: "Internationaler Handel · Supply Chain",
+          description:
+            "Dreisprachige (TR/EN/DE) Handels- und Lieferkettenplattform für strategische Beschaffung, Industriemaschinen und grenzüberschreitende Logistik.",
+          tags: ["Next.js", "Dreisprachig (TR/EN/DE)", "Global B2B", "Supply Chain"],
         },
         bastex: {
           title: "Bastex Textile",
@@ -605,12 +633,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
       subheading:
         "مجموعه‌ای از پلتفرم‌های بین‌المللی B2B، سامانه‌های SaaS، فروشگاه‌های اینترنتی و وب‌اپلیکیشن‌های اختصاصی در حال اجرا.",
       filters: {
-        all: "همه پروژه‌ها (۷)",
+        all: "همه پروژه‌ها (۸)",
         global: "بین‌المللی و B2B",
         platforms: "پلتفرم، فروشگاهی و SaaS",
       },
       liveStatus: "فعال و در حال اجرا",
       visitWebsite: "مشاهده وب‌سایت",
+      viewMore: "مشاهده پروژه‌های بیشتر",
+      allProjectsHeading: "همه پروژه‌ها",
+      allProjectsSubheading:
+        "آرشیو کامل پلتفرم‌های بین‌المللی B2B، سامانه‌های SaaS، فروشگاه‌های آنلاین و وب‌اپلیکیشن‌های اختصاصی.",
+      backHome: "بازگشت به صفحه اصلی",
       items: {
         ecrano: {
           title: "پلتفرم اکرانو (Ecrano)",
@@ -618,6 +651,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
           description:
             "سامانه هوشمند اتوماسیون فروش و رزرواسیون تبلیغات محیطی (OOH) با نقشه زنده سازه‌های شهری، تقویم اکران، استعلام آنی قیمت و دستیار هوشمند.",
           tags: ["نقشه تعاملی GIS", "اتوماسیون SaaS", "فول‌استک", "هوش مصنوعی"],
+        },
+        "schmitz-global": {
+          title: "SCHMITZ Global",
+          badge: "تجارت بین‌الملل و زنجیره تامین",
+          description:
+            "پلتفرم سه‌زبانه (ترکی/انگلیسی/آلمانی) بازرگانی بین‌المللی و هماهنگی زنجیره تامین برای اتصال صنایع جهانی به تامین‌کنندگان استراتژیک و لجستیک.",
+          tags: ["Next.js", "سه‌زبانه (TR/EN/DE)", "B2B بین‌المللی", "زنجیره تامین"],
         },
         bastex: {
           title: "نساجی Bastex",

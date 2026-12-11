@@ -14,13 +14,13 @@ const locales: { code: Locale; label: string }[] = [
 export function Navbar({
   activePage = "home",
 }: {
-  activePage?: "home" | "skills" | "contact";
+  activePage?: "home" | "projects" | "skills" | "contact";
 }) {
   const { locale, setLocale, t } = useLanguage();
 
   const navLinks = [
     { id: "home", label: t.nav.home, href: "/" },
-    { id: "projects", label: t.nav.projects, href: "/#projects" },
+    { id: "projects", label: t.nav.projects, href: "/projects" },
     { id: "skills", label: t.nav.skills, href: "/skills" },
     { id: "contact", label: t.nav.contact, href: "/contact" },
   ] as const;
