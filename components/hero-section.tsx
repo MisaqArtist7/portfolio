@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { Mail } from "lucide-react";
+import { MisaqLogo } from "@/components/logo";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -213,17 +214,15 @@ export function HeroSection() {
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative z-10 mx-auto w-full max-w-[980px] flex items-center justify-between rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-5 sm:px-7 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+          className="relative z-10 mx-auto w-full max-w-[1240px] flex items-center justify-between rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-6 sm:px-8 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
         >
-          {/* Logo Mark */}
+          {/* Logotype */}
           <a
             href="#"
-            className="flex items-center gap-2.5 group"
+            className="flex items-center group"
             aria-label="Misaq Babakhani Home"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E0234E]/15 border border-[#E0234E]/40 text-[#E0234E] font-bold text-base transition-transform duration-200 group-hover:scale-105">
-              M
-            </span>
+            <MisaqLogo />
           </a>
 
           {/* Center Links */}
