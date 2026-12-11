@@ -12,7 +12,6 @@ import {
   MapPin,
   Navigation,
   Phone,
-  Send,
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 
@@ -97,14 +96,6 @@ const channels: ChannelItem[] = [
     iconBg: "bg-[#E0234E]/15 border-[#E0234E]/35 text-[#FF4D79]",
     icon: Mail,
   },
-];
-
-const projectTypes = [
-  "Fullstack Web App",
-  "SaaS Platform",
-  "E-Commerce",
-  "B2B / Corporate",
-  "Technical Consulting",
 ];
 
 function ChannelCard({
@@ -214,20 +205,7 @@ function ChannelCard({
 }
 
 export function ContactView() {
-  const [name, setName] = useState("");
-  const [contactInfo, setContactInfo] = useState("");
-  const [selectedType, setSelectedType] = useState(projectTypes[0]);
-  const [message, setMessage] = useState("");
   const [coordsCopied, setCoordsCopied] = useState(false);
-
-  function handleFormSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const subject = `New Project Inquiry (${selectedType}) — ${name}`;
-    const body = `Name: ${name}\nContact: ${contactInfo}\nProject Type: ${selectedType}\n\nMessage:\n${message}`;
-    window.location.href = `mailto:misaqbabakhani777@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-  }
 
   function handleCopyCoords() {
     navigator.clipboard?.writeText(`${OFFICE_LAT}, ${OFFICE_LNG}`);
@@ -318,144 +296,34 @@ export function ContactView() {
             ))}
           </div>
 
-          {/* Lower Split: Inquiry Form + Interactive Office Map */}
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Left: Project Inquiry Form */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.3 }}
-              className="lg:col-span-6 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 backdrop-blur-sm flex flex-col justify-between"
-            >
-              <div>
-                <h2 className="text-2xl font-semibold tracking-tight text-white">
-                  Send a Project Brief
-                </h2>
-                <p className="mt-2 text-sm text-white/55">
-                  Fill out the details below or message me directly on Telegram
-                  for an immediate response.
-                </p>
-
-                <form onSubmit={handleFormSubmit} className="mt-7 space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block font-mono text-[11px] uppercase tracking-wider text-white/50 mb-2">
-                        Your Name
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="John Doe"
-                        className="w-full rounded-xl bg-black/55 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#E0234E]/60 transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-mono text-[11px] uppercase tracking-wider text-white/50 mb-2">
-                        Email or Phone
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={contactInfo}
-                        onChange={(e) => setContactInfo(e.target.value)}
-                        placeholder="you@company.com / 0912..."
-                        className="w-full rounded-xl bg-black/55 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#E0234E]/60 transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Project Type Selector */}
-                  <div>
-                    <label className="block font-mono text-[11px] uppercase tracking-wider text-white/50 mb-2.5">
-                      Project Scope
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      {projectTypes.map((type) => {
-                        const active = selectedType === type;
-                        return (
-                          <button
-                            key={type}
-                            type="button"
-                            onClick={() => setSelectedType(type)}
-                            className={`rounded-xl px-3.5 py-2 font-mono text-xs transition-all cursor-pointer border ${
-                              active
-                                ? "bg-[#E0234E]/20 border-[#E0234E]/60 text-white shadow-[0_0_16px_rgba(224,35,78,0.25)]"
-                                : "bg-black/45 border-white/10 text-white/60 hover:border-white/20 hover:text-white"
-                            }`}
-                          >
-                            {type}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-mono text-[11px] uppercase tracking-wider text-white/50 mb-2">
-                      Project Details
-                    </label>
-                    <textarea
-                      rows={4}
-                      required
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Tell me about your goals, timeline, and requirements..."
-                      className="w-full resize-none rounded-xl bg-black/55 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#E0234E]/60 transition-colors"
-                    />
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <button
-                      type="submit"
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-black shadow-[0_0_24px_rgba(255,255,255,0.16)] transition-all duration-200 hover:bg-white/90 hover:-translate-y-0.5 cursor-pointer"
-                    >
-                      <Send className="h-4 w-4" />
-                      Send Inquiry
-                    </button>
-
-                    <a
-                      href="https://t.me/misiartist"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#38BDF8]/12 border border-[#38BDF8]/35 px-5 text-sm font-medium text-[#7DD3FC] transition-all duration-200 hover:bg-[#38BDF8]/22 hover:text-white"
-                    >
-                      <TelegramIcon className="h-4 w-4" />
-                      Chat on Telegram
-                    </a>
-                  </div>
-                </form>
-              </div>
-            </motion.div>
-
-            {/* Right: Live Office Location Map */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.38 }}
-              className="lg:col-span-6 rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 backdrop-blur-sm flex flex-col justify-between gap-5"
-            >
-              {/* Top Office Info Header */}
-              <div className="flex flex-wrap items-start justify-between gap-4 px-1">
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E0234E]/15 border border-[#E0234E]/35 text-[#FF4D79]">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-semibold tracking-tight text-white">
-                      Office Location
-                    </h2>
-                    <p className="mt-1 font-mono text-xs text-white/55">
-                      Tehran Province · Damavand
-                    </p>
-                  </div>
+          {/* Full-Width Live Office Location Map */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.32 }}
+            className="mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 backdrop-blur-sm flex flex-col gap-5"
+          >
+            {/* Top Office Info Header */}
+            <div className="flex flex-wrap items-center justify-between gap-4 px-1">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E0234E]/15 border border-[#E0234E]/35 text-[#FF4D79]">
+                  <MapPin className="h-5 w-5" />
                 </div>
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+                    Office Location
+                  </h2>
+                  <p className="mt-0.5 font-mono text-xs text-white/55">
+                    Tehran Province · Damavand
+                  </p>
+                </div>
+              </div>
 
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleCopyCoords}
-                  className="inline-flex items-center gap-2 rounded-xl bg-black/55 border border-white/10 px-3 py-2 font-mono text-[11px] text-white/75 transition-colors hover:border-white/25 hover:text-white cursor-pointer"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-black/55 border border-white/10 px-3.5 font-mono text-[11px] text-white/75 transition-colors hover:border-white/25 hover:text-white cursor-pointer"
                 >
                   {coordsCopied ? (
                     <>
@@ -469,53 +337,55 @@ export function ContactView() {
                     </>
                   )}
                 </button>
-              </div>
 
-              {/* Dark-Themed Embedded Interactive Map */}
-              <div className="relative w-full min-h-[320px] flex-1 rounded-2xl overflow-hidden border border-white/12 bg-[#0B0B0E]">
-                <iframe
-                  title="Misaq Babakhani Office Location Map"
-                  src={GOOGLE_MAPS_EMBED_URL}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-full w-full min-h-[320px] border-0"
-                  style={{
-                    filter:
-                      "invert(90%) hue-rotate(180deg) brightness(95%) contrast(92%)",
-                  }}
-                />
-              </div>
+                <a
+                  href={GOOGLE_MAPS_DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#E0234E] px-4 text-xs font-semibold text-white shadow-[0_0_20px_rgba(224,35,78,0.4)] transition-all hover:bg-[#FF3366]"
+                >
+                  <Navigation className="h-3.5 w-3.5" />
+                  Get Directions
+                </a>
 
-              {/* Bottom Map Action Buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-                <span className="inline-flex items-center gap-2 font-mono text-xs text-white/55">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
-                  In-person meetings by appointment
-                </span>
-
-                <div className="flex items-center gap-2.5">
-                  <a
-                    href={GOOGLE_MAPS_DIRECTIONS_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#E0234E] px-4 text-xs font-semibold text-white shadow-[0_0_20px_rgba(224,35,78,0.4)] transition-all hover:bg-[#FF3366]"
-                  >
-                    <Navigation className="h-3.5 w-3.5" />
-                    Get Directions
-                  </a>
-                  <a
-                    href={GOOGLE_MAPS_VIEW_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/[0.06] border border-white/10 px-4 text-xs font-medium text-white/85 transition-colors hover:bg-white/[0.12] hover:text-white"
-                  >
-                    Open Maps
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+                <a
+                  href={GOOGLE_MAPS_VIEW_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/[0.06] border border-white/10 px-4 text-xs font-medium text-white/85 transition-colors hover:bg-white/[0.12] hover:text-white"
+                >
+                  Open Maps
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </div>
-            </motion.div>
-          </div>
+            </div>
+
+            {/* Dark-Themed Embedded Interactive Map */}
+            <div className="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden border border-white/12 bg-[#0B0B0E]">
+              <iframe
+                title="Misaq Babakhani Office Location Map"
+                src={GOOGLE_MAPS_EMBED_URL}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0"
+                style={{
+                  filter:
+                    "invert(90%) hue-rotate(180deg) brightness(95%) contrast(92%)",
+                }}
+              />
+            </div>
+
+            {/* Bottom Note */}
+            <div className="flex items-center justify-between px-1 font-mono text-xs text-white/50">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
+                In-person meetings available by prior appointment
+              </span>
+              <span className="hidden sm:inline text-white/35">
+                GPS · 35.684179, 52.025590
+              </span>
+            </div>
+          </motion.div>
         </div>
       </div>
     </main>
