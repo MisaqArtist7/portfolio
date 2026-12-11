@@ -80,13 +80,136 @@ export function HeroSection() {
         className="relative mx-auto w-full min-h-[82vh] sm:min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] flex flex-col justify-between px-6 sm:px-14 py-6 sm:py-9"
         style={{
           backgroundColor: "#080204",
-          backgroundImage: [
-            "radial-gradient(ellipse 58% 58% at 0% 0%, rgba(224, 35, 78, 0.82) 0%, rgba(138, 12, 42, 0.42) 42%, transparent 74%)",
-            "radial-gradient(ellipse 52% 52% at 100% 6%, rgba(196, 22, 62, 0.72) 0%, rgba(112, 10, 34, 0.34) 44%, transparent 75%)",
-            "radial-gradient(ellipse 55% 42% at 50% 102%, rgba(176, 18, 54, 0.58) 0%, rgba(92, 8, 28, 0.25) 48%, transparent 76%)",
-          ].join(", "),
         }}
       >
+        {/* Ambient Crimson Glow + Flowing Right-to-Left Ocean Waves */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {/* Base Crimson Corner Glows */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: [
+                "radial-gradient(ellipse 56% 56% at 0% 0%, rgba(224, 35, 78, 0.78) 0%, rgba(138, 12, 42, 0.38) 42%, transparent 74%)",
+                "radial-gradient(ellipse 52% 52% at 100% 6%, rgba(196, 22, 62, 0.68) 0%, rgba(112, 10, 34, 0.3) 44%, transparent 75%)",
+              ].join(", "),
+            }}
+          />
+
+          {/* Wave Layer 1 (Back - Slow, Deep Crimson) */}
+          <div className="animate-wave-slow absolute inset-x-0 bottom-0 h-[58%] w-[200%] flex will-change-transform opacity-65">
+            <svg
+              viewBox="0 0 1440 320"
+              preserveAspectRatio="none"
+              className="h-full w-1/2 shrink-0"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="waveGrad1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#E0234E" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#58081B" stopOpacity="0.08" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#waveGrad1)"
+                d="M0,160 C180,90 360,230 540,160 C720,90 900,230 1080,160 C1260,90 1350,200 1440,160 L1440,320 L0,320 Z"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 1440 320"
+              preserveAspectRatio="none"
+              className="h-full w-1/2 shrink-0"
+              aria-hidden="true"
+            >
+              <path
+                fill="url(#waveGrad1)"
+                d="M0,160 C180,90 360,230 540,160 C720,90 900,230 1080,160 C1260,90 1350,200 1440,160 L1440,320 L0,320 Z"
+              />
+            </svg>
+          </div>
+
+          {/* Wave Layer 2 (Mid - Medium Speed, Glowing Ruby Crest) */}
+          <div className="animate-wave-medium absolute inset-x-0 bottom-0 h-[46%] w-[200%] flex will-change-transform opacity-75">
+            <svg
+              viewBox="0 0 1440 320"
+              preserveAspectRatio="none"
+              className="h-full w-1/2 shrink-0"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="waveGrad2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FF3366" stopOpacity="0.38" />
+                  <stop offset="100%" stopColor="#3B0411" stopOpacity="0.12" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#waveGrad2)"
+                stroke="rgba(255, 110, 145, 0.35)"
+                strokeWidth="1.5"
+                d="M0,192 C240,120 480,260 720,192 C960,120 1200,260 1440,192 L1440,320 L0,320 Z"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 1440 320"
+              preserveAspectRatio="none"
+              className="h-full w-1/2 shrink-0"
+              aria-hidden="true"
+            >
+              <path
+                fill="url(#waveGrad2)"
+                stroke="rgba(255, 110, 145, 0.35)"
+                strokeWidth="1.5"
+                d="M0,192 C240,120 480,260 720,192 C960,120 1200,260 1440,192 L1440,320 L0,320 Z"
+              />
+            </svg>
+          </div>
+
+          {/* Wave Layer 3 (Front - Faster, Crisp Shimmering Wave) */}
+          <div className="animate-wave-fast absolute inset-x-0 bottom-0 h-[34%] w-[200%] flex will-change-transform opacity-85">
+            <svg
+              viewBox="0 0 1440 320"
+              preserveAspectRatio="none"
+              className="h-full w-1/2 shrink-0"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="waveGrad3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#E0234E" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="#080204" stopOpacity="0.6" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#waveGrad3)"
+                stroke="rgba(255, 150, 175, 0.28)"
+                strokeWidth="1.2"
+                d="M0,210 C180,265 360,150 540,210 C720,265 900,150 1080,210 C1260,265 1350,180 1440,210 L1440,320 L0,320 Z"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 1440 320"
+              preserveAspectRatio="none"
+              className="h-full w-1/2 shrink-0"
+              aria-hidden="true"
+            >
+              <path
+                fill="url(#waveGrad3)"
+                stroke="rgba(255, 150, 175, 0.28)"
+                strokeWidth="1.2"
+                d="M0,210 C180,265 360,150 540,210 C720,265 900,150 1080,210 C1260,265 1350,180 1440,210 L1440,320 L0,320 Z"
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* Film Grain / Noise Texture Overlay */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-overlay"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+            backgroundRepeat: "repeat",
+            backgroundSize: "180px 180px",
+          }}
+        />
+
         {/* Interactive Mouse Spotlight */}
         <motion.div
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
@@ -257,8 +380,8 @@ export function HeroSection() {
                     7+ Years Experience
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0234E]/20 border border-[#E0234E]/40 px-2.5 py-1 font-mono text-[10px] text-[#ff6b8b]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E0234E]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B82F6]/20 border border-[#3B82F6]/40 px-2.5 py-1 font-mono text-[10px] text-[#93C5FD]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
                   Available
                 </span>
               </div>

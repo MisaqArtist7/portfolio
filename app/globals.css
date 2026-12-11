@@ -128,3 +128,24 @@
     @apply font-sans;
   }
 }
+
+@keyframes wave-flow-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-wave-slow {
+  animation: wave-flow-rtl 14s linear infinite;
+}
+
+.animate-wave-medium {
+  animation: wave-flow-rtl 9.5s linear infinite;
+}
+
+.animate-wave-fast {
+  animation: wave-flow-rtl 6.5s linear infinite;
+}
