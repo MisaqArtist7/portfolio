@@ -29,7 +29,7 @@ const footerColumns = [
       { label: "Github", href: "https://github.com", external: true },
       { label: "LinkedIn", href: "https://linkedin.com", external: true },
       { label: "X (Twitter)", href: "https://x.com", external: true },
-      { label: "Direct Email", href: "mailto:hello@misaqbabakhani.ir" },
+      { label: "Direct Email", href: "mailto:misaqbabakhani777@gmail.com" },
     ],
   },
   {
@@ -37,7 +37,7 @@ const footerColumns = [
     links: [
       { label: "7+ Years Experience", href: "/skills" },
       { label: "Architecture & APIs", href: "/skills" },
-      { label: "Available for Work", href: "mailto:hello@misaqbabakhani.ir" },
+      { label: "Available for Work", href: "mailto:misaqbabakhani777@gmail.com" },
     ],
   },
 ];
@@ -95,7 +95,7 @@ export function Footer() {
   }
 
   function handleCopyCommand() {
-    navigator.clipboard?.writeText("hello@misaqbabakhani.ir");
+    navigator.clipboard?.writeText("misaqbabakhani777@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
   }
@@ -104,7 +104,7 @@ export function Footer() {
     e.preventDefault();
     if (!email.trim()) return;
     setSubmitted(true);
-    window.location.href = `mailto:hello@misaqbabakhani.ir?subject=Project%20Inquiry&body=Hi%20Misaq,%20my%20email%20is%20${encodeURIComponent(
+    window.location.href = `mailto:misaqbabakhani777@gmail.com?subject=Project%20Inquiry&body=Hi%20Misaq,%20my%20email%20is%20${encodeURIComponent(
       email.trim()
     )}`;
     setTimeout(() => {
@@ -143,29 +143,31 @@ export function Footer() {
           style={{ background: spotlight }}
         />
 
-        {/* Upper Interactive CLI / Copy Block */}
+        {/* Upper Inspiring Motto / Copy Email Block */}
         <div className="relative z-10 flex flex-col items-center justify-center px-6 py-16 sm:py-24 text-center">
           <button
             type="button"
             onClick={handleCopyCommand}
             className="group cursor-pointer focus:outline-none"
-            aria-label="Copy email address hello@misaqbabakhani.ir"
+            aria-label="Copy email address misaqbabakhani777@gmail.com"
           >
-            <span className="block text-2xl sm:text-5xl md:text-[54px] font-semibold tracking-[-0.03em] leading-[1.22] bg-linear-to-r from-white/15 via-white/35 to-white/60 bg-clip-text text-transparent transition-all duration-300 group-hover:from-white/35 group-hover:via-white/65 group-hover:to-white/90">
-              $ npx misaq-babakhani@latest
+            <span className="block text-3xl sm:text-5xl md:text-[56px] font-semibold tracking-[-0.03em] leading-[1.2] bg-linear-to-r from-white/20 via-white/45 to-white/70 bg-clip-text text-transparent transition-all duration-300 group-hover:from-white/40 group-hover:via-white/70 group-hover:to-white/95">
+              Dream big. Engineer bold.
             </span>
-            <span className="mt-1 block text-2xl sm:text-5xl md:text-[54px] font-semibold tracking-[-0.03em] leading-[1.22] bg-linear-to-r from-white/15 via-white/40 to-white/80 bg-clip-text text-transparent transition-all duration-300 group-hover:from-white/40 group-hover:via-white/75 group-hover:to-white">
-              $ mailto hello@misaqbabakhani.ir
+            <span className="mt-1.5 block text-3xl sm:text-5xl md:text-[56px] font-semibold tracking-[-0.03em] leading-[1.2] bg-linear-to-r from-white/20 via-white/50 to-white/85 bg-clip-text text-transparent transition-all duration-300 group-hover:from-white/45 group-hover:via-white/80 group-hover:to-white">
+              Build what moves the world.
             </span>
           </button>
 
           <p className="mt-8 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase transition-colors duration-200">
             {copied ? (
               <span className="text-[#FF3366]">
-                [ Email Copied to Clipboard ✓ ]
+                [ misaqbabakhani777@gmail.com Copied ✓ ]
               </span>
             ) : (
-              <span className="text-white/40">[ Click. Copy. Build ]</span>
+              <span className="text-white/40">
+                [ Click to Copy Email · Let&apos;s Build Together ]
+              </span>
             )}
           </p>
         </div>

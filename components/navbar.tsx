@@ -109,7 +109,7 @@ export function Navbar({
           <LinkedInIcon className="h-4 w-4" />
         </a>
         <a
-          href="mailto:hello@misaqbabakhani.ir"
+          href="mailto:misaqbabakhani777@gmail.com"
           aria-label="Email"
           className="transition-colors duration-200 hover:text-white"
         >
