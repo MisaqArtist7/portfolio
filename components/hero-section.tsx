@@ -95,8 +95,8 @@ export function HeroSection() {
             }}
           />
 
-          {/* Wave Layer 1 (Back - Slow, Deep Crimson) */}
-          <div className="animate-wave-slow absolute inset-x-0 bottom-0 h-[58%] w-[200%] flex will-change-transform opacity-65">
+          {/* Wave Layer 1 (Back - Slow, Soft Blurred Deep Crimson) */}
+          <div className="animate-wave-slow absolute inset-x-0 -bottom-6 h-[62%] w-[200%] flex will-change-transform blur-[1132px] opacity-80">
             <svg
               viewBox="0 0 1440 320"
               preserveAspectRatio="none"
@@ -127,8 +127,8 @@ export function HeroSection() {
             </svg>
           </div>
 
-          {/* Wave Layer 2 (Mid - Medium Speed, Glowing Ruby Crest) */}
-          <div className="animate-wave-medium absolute inset-x-0 bottom-0 h-[46%] w-[200%] flex will-change-transform opacity-75">
+          {/* Wave Layer 2 (Mid - Medium Speed, Soft Blurred Ruby Glow) */}
+          <div className="animate-wave-medium absolute inset-x-0 -bottom-6 h-[50%] w-[200%] flex will-change-transform blur-[34px] opacity-85">
             <svg
               viewBox="0 0 1440 320"
               preserveAspectRatio="none"
@@ -137,14 +137,12 @@ export function HeroSection() {
             >
               <defs>
                 <linearGradient id="waveGrad2" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#FF3366" stopOpacity="0.38" />
+                  <stop offset="0%" stopColor="#FF2E63" stopOpacity="0.55" />
                   <stop offset="100%" stopColor="#3B0411" stopOpacity="0.12" />
                 </linearGradient>
               </defs>
               <path
                 fill="url(#waveGrad2)"
-                stroke="rgba(255, 110, 145, 0.35)"
-                strokeWidth="1.5"
                 d="M0,192 C240,120 480,260 720,192 C960,120 1200,260 1440,192 L1440,320 L0,320 Z"
               />
             </svg>
@@ -156,15 +154,13 @@ export function HeroSection() {
             >
               <path
                 fill="url(#waveGrad2)"
-                stroke="rgba(255, 110, 145, 0.35)"
-                strokeWidth="1.5"
                 d="M0,192 C240,120 480,260 720,192 C960,120 1200,260 1440,192 L1440,320 L0,320 Z"
               />
             </svg>
           </div>
 
-          {/* Wave Layer 3 (Front - Faster, Crisp Shimmering Wave) */}
-          <div className="animate-wave-fast absolute inset-x-0 bottom-0 h-[34%] w-[200%] flex will-change-transform opacity-85">
+          {/* Wave Layer 3 (Front - Faster, Soft Atmospheric Wave) */}
+          <div className="animate-wave-fast absolute inset-x-0 -bottom-6 h-[38%] w-[200%] flex will-change-transform blur-[228px] opacity-80">
             <svg
               viewBox="0 0 1440 320"
               preserveAspectRatio="none"
@@ -173,14 +169,12 @@ export function HeroSection() {
             >
               <defs>
                 <linearGradient id="waveGrad3" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#E0234E" stopOpacity="0.32" />
-                  <stop offset="100%" stopColor="#080204" stopOpacity="0.6" />
+                  <stop offset="0%" stopColor="#E0234E" stopOpacity="0.48" />
+                  <stop offset="100%" stopColor="#080204" stopOpacity="0.5" />
                 </linearGradient>
               </defs>
               <path
                 fill="url(#waveGrad3)"
-                stroke="rgba(255, 150, 175, 0.28)"
-                strokeWidth="1.2"
                 d="M0,210 C180,265 360,150 540,210 C720,265 900,150 1080,210 C1260,265 1350,180 1440,210 L1440,320 L0,320 Z"
               />
             </svg>
@@ -192,8 +186,6 @@ export function HeroSection() {
             >
               <path
                 fill="url(#waveGrad3)"
-                stroke="rgba(255, 150, 175, 0.28)"
-                strokeWidth="1.2"
                 d="M0,210 C180,265 360,150 540,210 C720,265 900,150 1080,210 C1260,265 1350,180 1440,210 L1440,320 L0,320 Z"
               />
             </svg>
