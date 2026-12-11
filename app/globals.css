@@ -127,6 +127,15 @@
   html {
     @apply font-sans;
   }
+  html[dir="rtl"] body {
+    font-family: var(--font-vazirmatn), var(--font-plus-jakarta), sans-serif;
+  }
+  html[dir="rtl"] .font-mono {
+    font-family: var(--font-vazirmatn), var(--font-jetbrains-mono), monospace;
+  }
+  html[dir="rtl"] .font-code {
+    font-family: var(--font-jetbrains-mono), monospace;
+  }
 }
 
 @keyframes wave-flow-rtl {
