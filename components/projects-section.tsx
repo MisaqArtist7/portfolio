@@ -27,8 +27,21 @@ interface ProjectItem {
 
 const projects: ProjectItem[] = [
   {
-    id: "bastex",
+    id: "ecrano",
     index: "01",
+    title: "Ecrano Platform",
+    domain: "ecrano.ir",
+    url: "https://ecrano.ir/",
+    thumbnail: "/projects/ecrano.png",
+    category: "platforms",
+    badge: "AdTech SaaS · Interactive GIS",
+    description:
+      "Smart Out-of-Home (OOH) advertising automation & reservation SaaS featuring live interactive billboard maps, availability calendars, instant pricing quotes, and AI assistance.",
+    tags: ["Interactive GIS Map", "SaaS Automation", "Fullstack", "AI Assistant"],
+  },
+  {
+    id: "bastex",
+    index: "02",
     title: "Bastex Textile",
     domain: "bastextile.com",
     url: "https://bastextile.com/en",
@@ -41,7 +54,7 @@ const projects: ProjectItem[] = [
   },
   {
     id: "izhab",
-    index: "02",
+    index: "03",
     title: "IZHAB Trading",
     domain: "izhab.org",
     url: "https://izhab.org/en",
@@ -54,7 +67,7 @@ const projects: ProjectItem[] = [
   },
   {
     id: "walmart-mussel",
-    index: "03",
+    index: "04",
     title: "Walmart Mussel Co.",
     domain: "walmartmussel.com",
     url: "https://walmartmussel.com/en",
@@ -67,7 +80,7 @@ const projects: ProjectItem[] = [
   },
   {
     id: "smart-electric",
-    index: "04",
+    index: "05",
     title: "Smart Electric",
     domain: "smart-electric.ir",
     url: "https://smart-electric.ir/",
@@ -80,7 +93,7 @@ const projects: ProjectItem[] = [
   },
   {
     id: "dr-motaghedi",
-    index: "05",
+    index: "06",
     title: "Dr. Babak Motaghedi",
     domain: "dr-motaghedi.ir",
     url: "https://dr-motaghedi.ir/",
@@ -93,7 +106,7 @@ const projects: ProjectItem[] = [
   },
   {
     id: "totoroo",
-    index: "06",
+    index: "07",
     title: "Totoroo Restaurant",
     domain: "totoroo.ir",
     url: "https://totoroo.ir/",
@@ -107,9 +120,9 @@ const projects: ProjectItem[] = [
 ];
 
 const filters: { id: ProjectCategory; label: string }[] = [
-  { id: "all", label: "All Works (6)" },
+  { id: "all", label: "All Works (7)" },
   { id: "global", label: "International & B2B" },
-  { id: "platforms", label: "E-Commerce & Platforms" },
+  { id: "platforms", label: "SaaS, E-Commerce & Apps" },
 ];
 
 function ProjectCard({
