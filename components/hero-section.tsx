@@ -42,7 +42,7 @@ export function HeroSection() {
   const spotlight = useMotionTemplate`radial-gradient(560px circle at ${mouseX}px ${mouseY}px, rgba(224, 35, 78, 0.22), transparent 65%)`;
 
   return (
-    <main className="min-h-screen w-full bg-black text-white px-2 sm:px-3 pt-2 sm:pt-3 pb-20">
+    <main className="w-full bg-black text-white px-2 sm:px-3 pt-2 sm:pt-3 pb-14">
       {/* Main Crimson-Glow Hero Card */}
       <div
         ref={cardRef}

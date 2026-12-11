@@ -137,7 +137,7 @@ function SkillCard({
 
 export function SkillsView() {
   return (
-    <main className="min-h-screen w-full bg-black text-white px-2 sm:px-3 pt-2 sm:pt-3 pb-20">
+    <main className="w-full bg-black text-white px-2 sm:px-3 pt-2 sm:pt-3 pb-10">
       <div
         className="relative mx-auto w-full min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] px-6 sm:px-14 py-6 sm:py-9"
         style={{ backgroundColor: "#080204" }}
