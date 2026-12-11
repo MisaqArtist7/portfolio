@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -31,8 +31,13 @@ function TelegramIcon({ className }: { className?: string }) {
 interface DockItemData {
   id: string;
   label: string;
+  sublabel: string;
   href: string;
   external?: boolean;
+  iconColorHover: string;
+  tileBg: string;
+  barColor: string;
+  dotColor: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
@@ -40,127 +45,218 @@ const dockItems: DockItemData[] = [
   {
     id: "github",
     label: "GitHub",
+    sublabel: "@MisaqArtist7",
     href: "https://github.com/MisaqArtist7",
     external: true,
+    iconColorHover: "text-white",
+    tileBg:
+      "linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%)",
+    barColor: "#FFFFFF",
+    dotColor: "bg-white shadow-[0_0_8px_#FFFFFF]",
     icon: GitHubIcon,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
+    sublabel: "Misaq Babakhani",
     href: "https://www.linkedin.com/in/misaq-babakhani-58abb9426/",
     external: true,
+    iconColorHover: "text-[#60A5FA]",
+    tileBg:
+      "linear-gradient(135deg, rgba(59,130,246,0.28) 0%, rgba(29,78,216,0.10) 100%)",
+    barColor: "#3B82F6",
+    dotColor: "bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]",
     icon: LinkedInIcon,
   },
   {
     id: "telegram",
     label: "Telegram",
+    sublabel: "@misiartist",
     href: "https://t.me/misiartist",
     external: true,
+    iconColorHover: "text-[#38BDF8]",
+    tileBg:
+      "linear-gradient(135deg, rgba(56,189,248,0.28) 0%, rgba(14,165,233,0.10) 100%)",
+    barColor: "#38BDF8",
+    dotColor: "bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]",
     icon: TelegramIcon,
   },
   {
     id: "email",
     label: "Gmail",
+    sublabel: "Direct Message",
     href: "mailto:misaqbabakhani777@gmail.com",
+    iconColorHover: "text-[#FF4D79]",
+    tileBg:
+      "linear-gradient(135deg, rgba(224,35,78,0.32) 0%, rgba(153,17,51,0.12) 100%)",
+    barColor: "#E0234E",
+    dotColor: "bg-[#E0234E] shadow-[0_0_8px_#E0234E]",
     icon: Mail,
   },
 ];
 
-function UbuntuDockItem({ item }: { item: DockItemData }) {
-  const [hovered, setHovered] = useState(false);
-  const Icon = item.icon;
-
-  return (
-    <div className="relative flex items-center justify-center">
-      {/* Ubuntu Left Indicator Dot */}
-      <span
-        className={`pointer-events-none absolute -left-1 h-1.5 w-1.5 rounded-full bg-[#E0234E] transition-all duration-150 ${
-          hovered ? "opacity-100 scale-100" : "opacity-0 scale-50"
-        }`}
-      />
-
-      <a
-        href={item.href}
-        target={item.external ? "_blank" : undefined}
-        rel={item.external ? "noreferrer" : undefined}
-        aria-label={item.label}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="flex h-11 w-11 items-center justify-center rounded-xl bg-transparent text-white/75 transition-colors duration-150 hover:bg-white/[0.14] hover:text-white active:bg-white/20"
-      >
-        <Icon className="h-5 w-5" />
-      </a>
-
-      {/* Ubuntu-Style Tooltip Pill on the Right */}
-      <AnimatePresence>
-        {hovered && (
-          <motion.div
-            initial={{ opacity: 0, x: -4 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -4 }}
-            transition={{ duration: 0.14, ease: "easeOut" }}
-            className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-lg bg-[#1C1C1F]/95 border border-white/10 px-3 py-1 text-xs font-medium text-white shadow-[0_6px_20px_rgba(0,0,0,0.6)] backdrop-blur-md"
-          >
-            {item.label}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
 export function SocialDock() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [phoneHovered, setPhoneHovered] = useState(false);
 
   return (
     <>
-      {/* Fixed-Width Ubuntu-Style Vertical Social Dock */}
+      {/* Fixed-Width Premium Ubuntu-Style Social Dock */}
       <motion.aside
         aria-label="Social Media Dock"
-        initial={{ opacity: 0, x: -20 }}
+        initial={{ opacity: 0, x: -22 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
-        className="hidden sm:flex fixed left-3 top-1/2 -translate-y-1/2 z-40 w-14 flex-col items-center gap-1.5 rounded-2xl bg-[#161619]/80 backdrop-blur-xl border border-white/10 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+        transition={{ duration: 0.55, delay: 0.25, ease: "easeOut" }}
+        onMouseLeave={() => setHoveredId(null)}
+        className="hidden sm:flex fixed left-3.5 top-1/2 -translate-y-1/2 z-40 w-[58px] flex-col items-center rounded-[22px] bg-[#0D0D11]/80 backdrop-blur-2xl border border-white/[0.11] py-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)]"
       >
-        {dockItems.map((item) => (
-          <UbuntuDockItem key={item.id} item={item} />
-        ))}
+        {/* Subtle Top Crimson Ambient Sheen */}
+        <div className="pointer-events-none absolute inset-x-2 top-0 h-px bg-linear-to-r from-transparent via-[#E0234E]/60 to-transparent" />
+
+        {/* Top Dock Handle Pill */}
+        <div className="mb-2 flex items-center justify-center">
+          <span className="h-1 w-4 rounded-full bg-white/15" />
+        </div>
+
+        {/* Fixed-Size Icon Slots with Gliding Magnetic Hover Tile */}
+        <div className="flex flex-col items-center gap-1.5 w-full px-1.5">
+          {dockItems.map((item) => {
+            const Icon = item.icon;
+            const isHovered = hoveredId === item.id;
+
+            return (
+              <div
+                key={item.id}
+                className="relative flex w-full items-center justify-center"
+              >
+                {/* Gliding Left Edge Active Bar (Ubuntu Dash Indicator) */}
+                {isHovered && (
+                  <motion.span
+                    layoutId="ubuntuDockLeftBar"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    style={{
+                      backgroundColor: item.barColor,
+                      boxShadow: `0 0 12px ${item.barColor}`,
+                    }}
+                    className="pointer-events-none absolute -left-1.5 h-5 w-[3px] rounded-r-full"
+                  />
+                )}
+
+                <a
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noreferrer" : undefined}
+                  aria-label={`${item.label} (${item.sublabel})`}
+                  onMouseEnter={() => setHoveredId(item.id)}
+                  className="relative flex h-11 w-11 items-center justify-center rounded-2xl select-none"
+                >
+                  {/* Gliding Glassmorphic Background Tile (Zero Layout Shift) */}
+                  {isHovered && (
+                    <motion.span
+                      layoutId="ubuntuDockTile"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 30,
+                      }}
+                      style={{ background: item.tileBg }}
+                      className="pointer-events-none absolute inset-0 rounded-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                    />
+                  )}
+
+                  <Icon
+                    className={`relative z-10 h-[19px] w-[19px] transition-all duration-200 ${
+                      isHovered
+                        ? `${item.iconColorHover} scale-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]`
+                        : "text-white/60"
+                    }`}
+                  />
+                </a>
+
+                {/* Rich Glass Tooltip Card on the Right */}
+                <AnimatePresence>
+                  {isHovered && (
+                    <motion.div
+                      initial={{ opacity: 0, x: -8, scale: 0.96 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      exit={{ opacity: 0, x: -6, scale: 0.96 }}
+                      transition={{ duration: 0.15, ease: "easeOut" }}
+                      className="pointer-events-none absolute left-full ml-3.5 flex items-center gap-3 whitespace-nowrap rounded-xl bg-[#121217]/95 border border-white/12 px-3.5 py-2 shadow-[0_14px_34px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                    >
+                      <span
+                        className={`h-2 w-2 rounded-full ${item.dotColor}`}
+                      />
+                      <div>
+                        <p className="text-xs font-semibold text-white leading-none">
+                          {item.label}
+                        </p>
+                        <p className="mt-1 font-mono text-[10px] text-white/55 leading-none">
+                          {item.sublabel}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-white/40" />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Subtle Divider + Live Online Dot at Bottom of Dock */}
+        <div className="mt-2 pt-2 w-7 border-t border-white/[0.08] flex items-center justify-center">
+          <span
+            title="Available for new projects"
+            className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+          />
+        </div>
       </motion.aside>
 
-      {/* Bottom-Left Floating Phone Call Button */}
+      {/* Bottom-Left Floating Phone Action Button (Aligned with Dock) */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 12 }}
+        initial={{ opacity: 0, scale: 0.9, y: 14 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
-        className="fixed bottom-5 left-3 sm:bottom-6 sm:left-3 z-40 flex items-center"
+        className="fixed bottom-5 left-3.5 sm:bottom-6 sm:left-3.5 z-40 flex items-center"
       >
         <a
           href="tel:+989302340279"
           aria-label="Call Misaq Babakhani: 09302340279"
           onMouseEnter={() => setPhoneHovered(true)}
           onMouseLeave={() => setPhoneHovered(false)}
-          className="group relative flex h-14 w-14 items-center justify-center rounded-2xl bg-[#161619]/85 hover:bg-[#E0234E] text-white border border-white/12 hover:border-[#FF3366]/60 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-colors duration-200"
+          className="group relative flex h-[58px] w-[58px] items-center justify-center rounded-[20px] bg-[#0D0D11]/85 backdrop-blur-2xl border border-white/[0.12] hover:border-[#E0234E]/60 shadow-[0_18px_45px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.12)] transition-all duration-300"
         >
-          <span className="pointer-events-none absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#E0234E] group-hover:bg-white shadow-[0_0_8px_#E0234E]" />
-          <Phone className="h-5 w-5 text-white/85 group-hover:text-white transition-colors" />
+          {/* Inner Crimson Gradient Core */}
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-[#FF3366]/20 to-[#E0234E]/10 border border-[#E0234E]/35 text-[#FF4D79] shadow-[0_0_20px_rgba(224,35,78,0.28)] transition-all duration-300 group-hover:from-[#FF3366] group-hover:to-[#C81943] group-hover:border-[#FF6B8B] group-hover:text-white group-hover:shadow-[0_0_28px_rgba(224,35,78,0.75)]">
+            <Phone className="h-[18px] w-[18px] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+          </span>
+
+          {/* Corner Active Ping Dot */}
+          <span className="pointer-events-none absolute top-2 right-2 flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF3366] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E0234E]" />
+          </span>
         </a>
 
-        {/* Sliding Phone Number Pill on Hover */}
+        {/* Rich Phone Call Card on Hover */}
         <AnimatePresence>
           {phoneHovered && (
             <motion.div
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -6 }}
-              transition={{ duration: 0.15, ease: "easeOut" }}
-              className="pointer-events-none ml-3 whitespace-nowrap rounded-xl bg-[#1C1C1F]/95 border border-white/12 px-3.5 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.7)] backdrop-blur-md"
+              initial={{ opacity: 0, x: -8, scale: 0.96 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: -6, scale: 0.96 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="pointer-events-none ml-3.5 flex items-center gap-3 whitespace-nowrap rounded-xl bg-[#121217]/95 border border-[#E0234E]/40 px-4 py-2.5 shadow-[0_14px_34px_rgba(0,0,0,0.85)] backdrop-blur-xl"
             >
-              <p className="text-[11px] font-medium text-white/70 leading-none">
-                Direct Call
-              </p>
-              <p className="mt-1 font-mono text-xs font-semibold text-white leading-none">
-                0930 234 0279
-              </p>
+              <span className="h-2 w-2 rounded-full bg-[#E0234E] shadow-[0_0_8px_#E0234E]" />
+              <div>
+                <p className="text-[11px] font-medium text-white/60 leading-none">
+                  Direct Phone Call
+                </p>
+                <p className="mt-1 font-mono text-xs font-semibold text-white leading-none">
+                  +98 930 234 0279
+                </p>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
