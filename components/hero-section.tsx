@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { Mail } from "lucide-react";
 
@@ -36,8 +37,8 @@ const navLinks = [
 ];
 
 const stats = [
-  { label: "Experience", value: "4+ Years" },
-  { label: "Projects shipped", value: "25+ Apps" },
+  { label: "Experience", value: "7+ Years" },
+  { label: "Specialty", value: "Fullstack Engineering" },
   { label: "Availability", value: "Open to work" },
 ];
 
@@ -67,7 +68,7 @@ export function HeroSection() {
     mouseY.set(-1000);
   }
 
-  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mouseX}px ${mouseY}px, rgba(224, 35, 78, 0.22), transparent 65%)`;
+  const spotlight = useMotionTemplate`radial-gradient(560px circle at ${mouseX}px ${mouseY}px, rgba(224, 35, 78, 0.22), transparent 65%)`;
 
   return (
     <main className="min-h-screen w-full bg-black text-white px-2.5 sm:px-4 pt-2.5 sm:pt-4 pb-20">
@@ -102,7 +103,7 @@ export function HeroSection() {
           {/* Logo Mark */}
           <a
             href="#"
-            className="flex items-center gap-2 group"
+            className="flex items-center gap-2.5 group"
             aria-label="Misaq Babakhani Home"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E0234E]/15 border border-[#E0234E]/40 text-[#E0234E] font-bold text-base transition-transform duration-200 group-hover:scale-105">
@@ -124,7 +125,7 @@ export function HeroSection() {
           </nav>
 
           {/* Social Icons */}
-          <div className="flex items-center gap-3 text-white/75">
+          <div className="flex items-center gap-3.5 text-white/75">
             <a
               href="https://github.com"
               target="_blank"
@@ -162,49 +163,106 @@ export function HeroSection() {
           </div>
         </motion.header>
 
-        {/* Center Hero Copy & CTAs */}
-        <div className="relative z-10 my-auto py-16 sm:py-24 flex flex-col items-center text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="text-5xl sm:text-7xl md:text-[84px] lg:text-[92px] font-semibold tracking-[-0.03em] leading-[1.06] text-white"
-          >
-            More than just a
-            <br />
-            Web Developer
-          </motion.h1>
+        {/* Main Hero Content + Portrait */}
+        <div className="relative z-10 my-auto mx-auto w-full max-w-[1320px] py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+          {/* Left: Copy & CTAs */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.05, ease: "easeOut" }}
+              className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.06] border border-white/10 px-4 py-1.5 backdrop-blur-sm"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#E0234E] shadow-[0_0_10px_#E0234E]" />
+              <span className="font-mono text-xs sm:text-[13px] text-white/80">
+                Software Engineer · Fullstack Specialist
+              </span>
+            </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.22, ease: "easeOut" }}
-            className="mt-7 max-w-2xl font-mono text-sm sm:text-[15px] leading-relaxed text-white/65"
-          >
-            Misaq Babakhani — Crafting efficient, scalable web applications and
-            modern interfaces, from first concept to production-grade systems.
-          </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.14, ease: "easeOut" }}
+              className="mt-6 text-5xl sm:text-7xl lg:text-[82px] xl:text-[90px] font-semibold tracking-[-0.03em] leading-[1.04] text-white"
+            >
+              Misaq
+              <br />
+              Babakhani
+            </motion.h1>
 
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.24, ease: "easeOut" }}
+              className="mt-6 max-w-xl font-mono text-sm sm:text-[15px] leading-relaxed text-white/65"
+            >
+              Fullstack Specialist with 7+ years of experience building fast,
+              scalable architectures and polished web applications — from clean
+              APIs to production-grade interfaces.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.34, ease: "easeOut" }}
+              className="mt-9 flex items-center gap-4"
+            >
+              <a
+                href="#projects"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-white px-7 text-[15px] font-semibold text-black shadow-[0_0_24px_rgba(255,255,255,0.18)] transition-all duration-200 hover:bg-white/90 hover:-translate-y-0.5"
+              >
+                View projects
+              </a>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 px-7 text-[15px] font-medium text-white/90 backdrop-blur-sm transition-all duration-200 hover:bg-white/[0.12] hover:border-white/20 hover:-translate-y-0.5"
+              >
+                GitHub
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right: Editorial Portrait Card */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.34, ease: "easeOut" }}
-            className="mt-10 flex items-center gap-4"
+            initial={{ opacity: 0, scale: 0.95, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <a
-              href="#projects"
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-white px-7 text-[15px] font-semibold text-black shadow-[0_0_24px_rgba(255,255,255,0.18)] transition-all duration-200 hover:bg-white/90 hover:-translate-y-0.5"
-            >
-              View projects
-            </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 px-7 text-[15px] font-medium text-white/90 backdrop-blur-sm transition-all duration-200 hover:bg-white/[0.12] hover:border-white/20 hover:-translate-y-0.5"
-            >
-              GitHub
-            </a>
+            <div className="group relative w-full max-w-[320px] sm:max-w-[360px] aspect-[4/5] rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:-translate-y-1">
+              {/* Subtle crimson aura behind/around frame */}
+              <div className="pointer-events-none absolute -inset-1 rounded-[30px] bg-gradient-to-tr from-[#E0234E]/25 via-transparent to-white/10 opacity-70" />
+
+              <Image
+                src="/images/misaq babakhani.JPG"
+                alt="Misaq Babakhani — Software Engineer & Fullstack Specialist"
+                fill
+                priority
+                sizes="(max-width: 768px) 320px, 360px"
+                className="object-cover object-[50%_24%] contrast-[1.04] saturate-[0.9] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+
+              {/* Dark crimson vignette so portrait blends into the dark hero */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080204]/90 via-[#080204]/15 to-transparent" />
+
+              {/* Bottom Glass Badge */}
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl bg-black/55 backdrop-blur-md border border-white/10 px-4 py-3">
+                <div>
+                  <p className="text-xs font-semibold text-white">
+                    Misaq Babakhani
+                  </p>
+                  <p className="font-mono text-[11px] text-white/60">
+                    7+ Years Experience
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0234E]/20 border border-[#E0234E]/40 px-2.5 py-1 font-mono text-[10px] text-[#ff6b8b]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#E0234E]" />
+                  Available
+                </span>
+              </div>
+            </div>
           </motion.div>
         </div>
 
