@@ -71,13 +71,13 @@ export function HeroSection() {
   const spotlight = useMotionTemplate`radial-gradient(560px circle at ${mouseX}px ${mouseY}px, rgba(224, 35, 78, 0.22), transparent 65%)`;
 
   return (
-    <main className="min-h-screen w-full bg-black text-white px-2.5 sm:px-4 pt-2.5 sm:pt-4 pb-20">
+    <main className="min-h-screen w-full bg-black text-white px-2 sm:px-3 pt-2 sm:pt-3 pb-20">
       {/* Main Crimson-Glow Hero Card */}
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative mx-auto w-full max-w-[1680px] min-h-[82vh] sm:min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] flex flex-col justify-between px-6 sm:px-12 py-6 sm:py-9"
+        className="relative mx-auto w-full min-h-[82vh] sm:min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] flex flex-col justify-between px-6 sm:px-14 py-6 sm:py-9"
         style={{
           backgroundColor: "#080204",
           backgroundImage: [
@@ -98,7 +98,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative z-10 mx-auto w-full max-w-[880px] flex items-center justify-between rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-5 sm:px-7 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+          className="relative z-10 mx-auto w-full max-w-[980px] flex items-center justify-between rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-5 sm:px-7 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
         >
           {/* Logo Mark */}
           <a
@@ -164,7 +164,7 @@ export function HeroSection() {
         </motion.header>
 
         {/* Main Hero Content + Portrait */}
-        <div className="relative z-10 my-auto mx-auto w-full max-w-[1320px] py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+        <div className="relative z-10 my-auto mx-auto w-full max-w-[1520px] py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
           {/* Left: Copy & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             <motion.div
@@ -289,7 +289,7 @@ export function HeroSection() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, delay: 0.55, ease: "easeOut" }}
-        className="mx-auto mt-14 sm:mt-18 max-w-5xl text-center"
+        className="mx-auto mt-14 sm:mt-18 max-w-6xl text-center"
       >
         <p className="font-mono text-xs tracking-[0.2em] text-white/45 uppercase">
           [ Technologies &amp; Core Stack ]
