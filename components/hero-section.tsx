@@ -2,40 +2,10 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
-import { Mail } from "lucide-react";
-import { MisaqLogo } from "@/components/logo";
-
-function GitHubIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-    </svg>
-  );
-}
-
-function XIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
-function LinkedInIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-    </svg>
-  );
-}
-
-const navLinks = [
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+import { ArrowUpRight, FileText } from "lucide-react";
+import { Navbar } from "@/components/navbar";
 
 const stats = [
   { label: "Experience", value: "7+ Years" },
@@ -210,72 +180,7 @@ export function HeroSection() {
         />
 
         {/* Floating Pill Navbar */}
-        <motion.header
-          initial={{ opacity: 0, y: -14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative z-10 mx-auto w-full max-w-310 flex items-center justify-between rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-6 sm:px-8 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
-        >
-          {/* Logotype */}
-          <a
-            href="#"
-            className="flex items-center group"
-            aria-label="Misaq Babakhani Home"
-          >
-            <MisaqLogo />
-          </a>
-
-          {/* Center Links */}
-          <nav className="hidden sm:flex items-center gap-8 text-sm font-medium text-white/75">
-            {navLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="transition-colors duration-200 hover:text-white"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Social Icons */}
-          <div className="flex items-center gap-3.5 text-white/75">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="transition-colors duration-200 hover:text-white"
-            >
-              <GitHubIcon className="h-4 w-4" />
-            </a>
-            <a
-              href="https://x.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="X"
-              className="transition-colors duration-200 hover:text-white"
-            >
-              <XIcon className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="transition-colors duration-200 hover:text-white"
-            >
-              <LinkedInIcon className="h-4 w-4" />
-            </a>
-            <a
-              href="mailto:hello@misaqbabakhani.ir"
-              aria-label="Email"
-              className="transition-colors duration-200 hover:text-white"
-            >
-              <Mail className="h-4 w-4" />
-            </a>
-          </div>
-        </motion.header>
+        <Navbar activePage="home" />
 
         {/* Main Hero Content + Portrait */}
         <div className="relative z-10 my-auto mx-auto w-full max-w-380 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
@@ -345,7 +250,11 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="group relative w-full max-w-[320px] sm:max-w-90 aspect-4/5 rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:-translate-y-1">
+            <Link
+              href="/skills"
+              aria-label="Show Resume and Skills"
+              className="group relative block w-full max-w-[320px] sm:max-w-90 aspect-4/5 rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-all duration-500 hover:-translate-y-1 hover:border-[#E0234E]/50 hover:shadow-[0_28px_90px_rgba(224,35,78,0.28)]"
+            >
               {/* Subtle crimson aura behind/around frame */}
               <div className="pointer-events-none absolute -inset-1 rounded-[30px] bg-linear-to-tr from-[#E0234E]/25 via-transparent to-white/10 opacity-70" />
 
@@ -355,11 +264,20 @@ export function HeroSection() {
                 fill
                 priority
                 sizes="(max-width: 768px) 320px, 360px"
-                className="object-cover object-[50%_24%] contrast-[1.04] saturate-[0.9] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="object-cover object-[50%_24%] contrast-[1.04] saturate-[0.9] transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:brightness-75"
               />
 
               {/* Dark crimson vignette so portrait blends into the dark hero */}
               <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#080204]/90 via-[#080204]/15 to-transparent" />
+
+              {/* Hover Overlay: Show Resume CTA */}
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[3px] opacity-0 transition-all duration-300 group-hover:opacity-100">
+                <span className="inline-flex items-center gap-2 rounded-full bg-black/75 border border-[#E0234E]/60 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_28px_rgba(224,35,78,0.55)] translate-y-3 transition-all duration-300 group-hover:translate-y-0">
+                  <FileText className="h-4 w-4 text-[#FF3366]" />
+                  <span>Show Resume</span>
+                  <ArrowUpRight className="h-4 w-4 text-white/80" />
+                </span>
+              </div>
 
               {/* Bottom Glass Badge */}
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl bg-black/55 backdrop-blur-md border border-white/10 px-4 py-3">
@@ -376,7 +294,7 @@ export function HeroSection() {
                   Available
                 </span>
               </div>
-            </div>
+            </Link>
           </motion.div>
         </div>
 
