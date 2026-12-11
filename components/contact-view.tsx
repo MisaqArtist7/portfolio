@@ -15,6 +15,7 @@ import {
   Phone,
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useLanguage } from "@/lib/i18n";
 
 function TelegramIcon({ className }: { className?: string }) {
@@ -167,6 +168,7 @@ function ChannelCard({
 export function ContactView() {
   const { t, isRtl } = useLanguage();
   const [coordsCopied, setCoordsCopied] = useState(false);
+  const [mapLoaded, setMapLoaded] = useState(false);
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
 
   const channels: ChannelItem[] = [
@@ -376,14 +378,28 @@ export function ContactView() {
               </div>
             </div>
 
-            {/* Dark-Themed Embedded Interactive Map */}
+            {/* Dark-Themed Embedded Interactive Map with Shimmer Loader */}
             <div className="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden border border-white/12 bg-[#0B0B0E]">
+              {!mapLoaded && (
+                <div className="absolute inset-0 z-10 flex items-center justify-center">
+                  <Skeleton className="absolute inset-0 rounded-none border-0" />
+                  <div className="relative z-10 inline-flex items-center gap-2.5 rounded-full bg-black/75 border border-white/10 px-4 py-2 backdrop-blur-md">
+                    <span className="h-3.5 w-3.5 rounded-full border-2 border-[#E0234E] border-t-transparent animate-spin" />
+                    <span className="text-xs text-white/75">
+                      {t.contact.officeTitle}...
+                    </span>
+                  </div>
+                </div>
+              )}
               <iframe
                 title="Misaq Babakhani Office Location Map"
                 src={GOOGLE_MAPS_EMBED_URL}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0"
+                onLoad={() => setMapLoaded(true)}
+                className={`h-full w-full border-0 transition-opacity duration-500 ${
+                  mapLoaded ? "opacity-100" : "opacity-0"
+                }`}
                 style={{
                   filter:
                     "invert(90%) hue-rotate(180deg) brightness(95%) contrast(92%)",

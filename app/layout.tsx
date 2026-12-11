@@ -5,6 +5,7 @@ import {
   Vazirmatn,
 } from "next/font/google";
 import { Footer } from "@/components/footer";
+import { PageLoader } from "@/components/page-loader";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SocialDock } from "@/components/social-dock";
 import { LanguageProvider } from "@/lib/i18n";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-black text-white selection:bg-[#E0234E]/40 selection:text-white">
         <LanguageProvider>
+          <PageLoader />
           <ScrollProgress />
           <SocialDock />
           {children}

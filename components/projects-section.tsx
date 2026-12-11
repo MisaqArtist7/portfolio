@@ -9,6 +9,7 @@ import {
   useMotionValue,
 } from "motion/react";
 import { ArrowUpRight, Globe } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useLanguage } from "@/lib/i18n";
 
 type ProjectCategory = "all" | "global" | "platforms";
@@ -89,6 +90,7 @@ function ProjectCard({
   idx: number;
 }) {
   const { t } = useLanguage();
+  const [imgLoaded, setImgLoaded] = useState(false);
   const copy = t.projects.items[meta.id];
   const cardRef = useRef<HTMLAnchorElement>(null);
   const mouseX = useMotionValue(-600);
@@ -153,14 +155,20 @@ function ProjectCard({
             </span>
           </div>
 
-          {/* Real Website Screenshot */}
+          {/* Real Website Screenshot with Shimmer Skeleton */}
           <div className="relative w-full aspect-16/10 overflow-hidden bg-black">
+            {!imgLoaded && (
+              <Skeleton className="absolute inset-0 z-0 rounded-none border-0" />
+            )}
             <Image
               src={meta.thumbnail}
               alt={`${copy.title} — ${meta.domain}`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              onLoad={() => setImgLoaded(true)}
+              className={`object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.04] ${
+                imgLoaded ? "opacity-100" : "opacity-0"
+              }`}
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-linear-to-t from-black/45 to-transparent" />
           </div>

@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useLanguage } from "@/lib/i18n";
 
 const techStack = [
@@ -19,6 +20,7 @@ const techStack = [
 
 export function HeroSection() {
   const { t, isRtl } = useLanguage();
+  const [portraitLoaded, setPortraitLoaded] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(-1000);
   const mouseY = useMotionValue(-1000);
@@ -267,13 +269,20 @@ export function HeroSection() {
             >
               <div className="pointer-events-none absolute -inset-1 rounded-[30px] bg-linear-to-tr from-[#E0234E]/25 via-transparent to-white/10 opacity-70" />
 
+              {!portraitLoaded && (
+                <Skeleton className="absolute inset-0 z-0 rounded-none border-0" />
+              )}
+
               <Image
                 src="/images/misaq babakhani.JPG"
                 alt="Misaq Babakhani — Software Engineer & Fullstack Specialist"
                 fill
                 priority
                 sizes="(max-width: 768px) 320px, 360px"
-                className="object-cover object-[50%_24%] contrast-[1.04] saturate-[0.9] transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:brightness-75"
+                onLoad={() => setPortraitLoaded(true)}
+                className={`object-cover object-[50%_24%] contrast-[1.04] saturate-[0.9] transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:brightness-75 ${
+                  portraitLoaded ? "opacity-100" : "opacity-0"
+                }`}
               />
 
               <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#080204]/90 via-[#080204]/15 to-transparent" />
