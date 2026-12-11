@@ -3,75 +3,26 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
-import { ArrowLeft, Code2, Database, Layers, Server } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Code2,
+  Database,
+  Layers,
+  Server,
+} from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { useLanguage } from "@/lib/i18n";
 
-const skillCategories = [
-  {
-    title: "Frontend Engineering",
-    icon: Code2,
-    description:
-      "Crafting fast, accessible, and interactive user interfaces with modern React architectures.",
-    skills: [
-      "Next.js (App Router)",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "Framer Motion",
-      "State Management",
-    ],
-  },
-  {
-    title: "Backend & Architecture",
-    icon: Server,
-    description:
-      "Designing scalable microservices, modular monoliths, and high-throughput APIs.",
-    skills: [
-      "NestJS",
-      "Node.js",
-      "REST & GraphQL",
-      "WebSockets",
-      "Clean Architecture",
-      "Authentication & RBAC",
-      "System Design",
-    ],
-  },
-  {
-    title: "Data & Infrastructure",
-    icon: Database,
-    description:
-      "Reliable data modeling, caching layers, and automated cloud deployments.",
-    skills: [
-      "PostgreSQL",
-      "Redis",
-      "Prisma / TypeORM",
-      "Docker",
-      "CI/CD Pipelines",
-      "Linux & Nginx",
-      "Vercel & Cloud",
-    ],
-  },
-  {
-    title: "Engineering Leadership",
-    icon: Layers,
-    description:
-      "7+ years shipping end-to-end products from architecture to production.",
-    skills: [
-      "Fullstack Product Delivery",
-      "Performance Optimization",
-      "Code Review & Mentoring",
-      "Agile Collaboration",
-      "Technical Discovery",
-    ],
-  },
-];
+const categoryIcons = [Code2, Server, Database, Layers];
 
 function SkillCard({
   category,
+  icon: Icon,
   index,
 }: {
-  category: (typeof skillCategories)[number];
+  category: { title: string; description: string; skills: string[] };
+  icon: React.ComponentType<{ className?: string }>;
   index: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -91,7 +42,6 @@ function SkillCard({
   }
 
   const cardGlow = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(224, 35, 78, 0.18), transparent 70%)`;
-  const Icon = category.icon;
 
   return (
     <motion.div
@@ -101,7 +51,7 @@ function SkillCard({
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.15 + index * 0.08, ease: "easeOut" }}
-      className="group relative rounded-3xl border border-white/10 bg-white/3 p-6 sm:p-8 backdrop-blur-sm overflow-hidden transition-colors duration-300 hover:border-[#E0234E]/40"
+      className="group relative rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 backdrop-blur-sm overflow-hidden transition-colors duration-300 hover:border-[#E0234E]/40 text-start"
     >
       <motion.div
         className="pointer-events-none absolute inset-0"
@@ -136,10 +86,13 @@ function SkillCard({
 }
 
 export function SkillsView() {
+  const { t, isRtl } = useLanguage();
+  const BackArrow = isRtl ? ArrowRight : ArrowLeft;
+
   return (
     <main className="w-full bg-black text-white px-2 sm:px-3 pt-2 sm:pt-3 pb-10">
       <div
-        className="relative mx-auto w-full min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/8 px-6 sm:px-14 py-6 sm:py-9"
+        className="relative mx-auto w-full min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] px-6 sm:px-14 py-6 sm:py-9"
         style={{ backgroundColor: "#080204" }}
       >
         {/* Crimson Ambient Corner Glows */}
@@ -163,13 +116,13 @@ export function SkillsView() {
           }}
         />
 
-        {/* Shared Navbar with Home + Active Skills */}
+        {/* Shared Navbar */}
         <Navbar activePage="skills" />
 
         {/* Content */}
         <div className="relative z-10 mx-auto mt-12 sm:mt-16 max-w-380">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div>
+            <div className="text-start">
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -178,7 +131,7 @@ export function SkillsView() {
               >
                 <span className="h-2 w-2 rounded-full bg-[#E0234E] shadow-[0_0_10px_#E0234E]" />
                 <span className="font-mono text-xs text-white/80">
-                  Resume &amp; Technical Capabilities
+                  {t.skills.badge}
                 </span>
               </motion.div>
 
@@ -186,9 +139,11 @@ export function SkillsView() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08 }}
-                className="mt-5 text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-white"
+                className={`mt-5 text-4xl sm:text-6xl font-semibold text-white ${
+                  isRtl ? "leading-[1.22]" : "tracking-[-0.03em]"
+                }`}
               >
-                Skills &amp; Experience
+                {t.skills.heading}
               </motion.h1>
 
               <motion.p
@@ -197,8 +152,7 @@ export function SkillsView() {
                 transition={{ duration: 0.55, delay: 0.16 }}
                 className="mt-4 max-w-2xl font-mono text-sm sm:text-[15px] text-white/65 leading-relaxed"
               >
-                7+ years as a Software Engineer &amp; Fullstack Specialist —
-                architecting resilient backends and high-craft web interfaces.
+                {t.skills.subheading}
               </motion.p>
             </div>
 
@@ -206,15 +160,20 @@ export function SkillsView() {
               href="/"
               className="inline-flex h-11 w-fit items-center gap-2 rounded-xl bg-white/6 border border-white/10 px-5 text-sm font-medium text-white/85 transition-all duration-200 hover:bg-white/12 hover:text-white"
             >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Home
+              <BackArrow className="h-4 w-4" />
+              {t.skills.backHome}
             </Link>
           </div>
 
           {/* Skills Interactive Grid */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {skillCategories.map((category, idx) => (
-              <SkillCard key={category.title} category={category} index={idx} />
+            {t.skills.categories.map((category, idx) => (
+              <SkillCard
+                key={category.title}
+                category={category}
+                icon={categoryIcons[idx] ?? Code2}
+                index={idx}
+              />
             ))}
           </div>
         </div>

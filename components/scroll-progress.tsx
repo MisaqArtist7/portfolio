@@ -15,6 +15,7 @@ export function ScrollProgress() {
 
   return (
     <div
+      dir="ltr"
       aria-hidden="true"
       className="pointer-events-none fixed top-0 inset-x-0 z-50 h-1"
     >

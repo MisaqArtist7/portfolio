@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { Mail, Phone } from "lucide-react";
 import { MisaqLogo } from "@/components/logo";
+import { useLanguage, type Locale } from "@/lib/i18n";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -29,36 +30,45 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
-const navLinks = [
-  { id: "home", label: "Home", href: "/" },
-  { id: "projects", label: "Projects", href: "/#projects" },
-  { id: "skills", label: "Skills", href: "/skills" },
-  { id: "contact", label: "Contact", href: "/contact" },
-] as const;
+const locales: { code: Locale; label: string }[] = [
+  { code: "en", label: "EN" },
+  { code: "de", label: "DE" },
+  { code: "fa", label: "FA" },
+];
 
 export function Navbar({
   activePage = "home",
 }: {
   activePage?: "home" | "skills" | "contact";
 }) {
+  const { locale, setLocale, t } = useLanguage();
+
+  const navLinks = [
+    { id: "home", label: t.nav.home, href: "/" },
+    { id: "projects", label: t.nav.projects, href: "/#projects" },
+    { id: "skills", label: t.nav.skills, href: "/skills" },
+    { id: "contact", label: t.nav.contact, href: "/contact" },
+  ] as const;
+
   return (
     <motion.header
       initial={{ opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
-      className="relative z-10 mx-auto w-full max-w-310 flex items-center justify-between rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-6 sm:px-8 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+      className="relative z-10 mx-auto w-full max-w-310 flex items-center justify-between gap-3 rounded-full bg-black/45 backdrop-blur-md border border-white/10 px-5 sm:px-7 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
     >
-      {/* Logotype */}
+      {/* Logotype (always LTR so Latin wordmark + diamond dot stays exact) */}
       <Link
         href="/"
-        className="flex items-center group"
+        dir="ltr"
+        className="flex items-center group shrink-0"
         aria-label="Misaq Babakhani Home"
       >
         <MisaqLogo />
       </Link>
 
       {/* Center Links */}
-      <nav className="hidden sm:flex items-center gap-8 text-sm font-medium text-white/75">
+      <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-white/75">
         {navLinks.map((item) => {
           const isActive = item.id === activePage;
           return (
@@ -78,49 +88,83 @@ export function Navbar({
         })}
       </nav>
 
-      {/* Social Icons */}
-      <div className="flex items-center gap-3.5 text-white/75">
-        <a
-          href="https://github.com/MisaqArtist7"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub"
-          className="transition-colors duration-200 hover:text-white"
+      {/* Right Controls: Language Switcher + Social Icons */}
+      <div className="flex items-center gap-3">
+        {/* Trilingual EN / DE / FA Pill Switcher */}
+        <div
+          dir="ltr"
+          role="group"
+          aria-label="Select Language"
+          className="flex items-center rounded-full bg-white/[0.06] border border-white/10 p-0.5"
         >
-          <GitHubIcon className="h-4 w-4" />
-        </a>
-        <a
-          href="https://t.me/misiartist"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Telegram"
-          className="transition-colors duration-200 hover:text-white"
-        >
-          <TelegramIcon className="h-4 w-4" />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/misaq-babakhani-58abb9426/"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="LinkedIn"
-          className="transition-colors duration-200 hover:text-white"
-        >
-          <LinkedInIcon className="h-4 w-4" />
-        </a>
-        <a
-          href="tel:+989302340279"
-          aria-label="Phone +98 930 234 0279"
-          className="transition-colors duration-200 hover:text-white"
-        >
-          <Phone className="h-4 w-4" />
-        </a>
-        <a
-          href="mailto:misaqbabakhani777@gmail.com"
-          aria-label="Email"
-          className="transition-colors duration-200 hover:text-white"
-        >
-          <Mail className="h-4 w-4" />
-        </a>
+          {locales.map((item) => {
+            const active = locale === item.code;
+            return (
+              <button
+                key={item.code}
+                type="button"
+                onClick={() => setLocale(item.code)}
+                className={`relative rounded-full px-2.5 py-1 font-code text-[11px] font-semibold tracking-wider transition-colors duration-200 cursor-pointer ${
+                  active ? "text-white" : "text-white/55 hover:text-white/85"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="navbarLocalePill"
+                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-[#E0234E] shadow-[0_0_12px_rgba(224,35,78,0.65)]"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Social Icons */}
+        <div className="hidden sm:flex items-center gap-3 text-white/75">
+          <a
+            href="https://github.com/MisaqArtist7"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="transition-colors duration-200 hover:text-white"
+          >
+            <GitHubIcon className="h-4 w-4" />
+          </a>
+          <a
+            href="https://t.me/misiartist"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Telegram"
+            className="transition-colors duration-200 hover:text-white"
+          >
+            <TelegramIcon className="h-4 w-4" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/misaq-babakhani-58abb9426/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="transition-colors duration-200 hover:text-white"
+          >
+            <LinkedInIcon className="h-4 w-4" />
+          </a>
+          <a
+            href="tel:+989302340279"
+            aria-label="Phone +98 930 234 0279"
+            className="transition-colors duration-200 hover:text-white"
+          >
+            <Phone className="h-4 w-4" />
+          </a>
+          <a
+            href="mailto:misaqbabakhani777@gmail.com"
+            aria-label="Email"
+            className="transition-colors duration-200 hover:text-white"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </motion.header>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Check,
   Copy,
@@ -14,6 +15,7 @@ import {
   Phone,
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { useLanguage } from "@/lib/i18n";
 
 function TelegramIcon({ className }: { className?: string }) {
   return (
@@ -45,58 +47,11 @@ interface ChannelItem {
   sub: string;
   href: string;
   external?: boolean;
+  ltrValue?: boolean;
   accent: string;
   iconBg: string;
   icon: React.ComponentType<{ className?: string }>;
 }
-
-const channels: ChannelItem[] = [
-  {
-    id: "phone",
-    label: "Direct Phone",
-    value: "0930 234 0279",
-    copyValue: "09302340279",
-    sub: "Available for calls & WhatsApp",
-    href: "tel:+989302340279",
-    accent: "hover:border-[#E0234E]/50",
-    iconBg: "bg-[#E0234E]/15 border-[#E0234E]/35 text-[#FF4D79]",
-    icon: Phone,
-  },
-  {
-    id: "telegram",
-    label: "Telegram",
-    value: "@misiartist",
-    copyValue: "@misiartist",
-    sub: "Fastest direct messaging",
-    href: "https://t.me/misiartist",
-    external: true,
-    accent: "hover:border-[#38BDF8]/50",
-    iconBg: "bg-[#38BDF8]/15 border-[#38BDF8]/35 text-[#38BDF8]",
-    icon: TelegramIcon,
-  },
-  {
-    id: "linkedin",
-    label: "LinkedIn",
-    value: "Misaq Babakhani",
-    sub: "Professional network & profile",
-    href: "https://www.linkedin.com/in/misaq-babakhani-58abb9426/",
-    external: true,
-    accent: "hover:border-[#3B82F6]/50",
-    iconBg: "bg-[#3B82F6]/15 border-[#3B82F6]/35 text-[#60A5FA]",
-    icon: LinkedInIcon,
-  },
-  {
-    id: "email",
-    label: "Email Address",
-    value: "misaqbabakhani777@gmail.com",
-    copyValue: "misaqbabakhani777@gmail.com",
-    sub: "Project briefs & inquiries",
-    href: "mailto:misaqbabakhani777@gmail.com",
-    accent: "hover:border-[#E0234E]/50",
-    iconBg: "bg-[#E0234E]/15 border-[#E0234E]/35 text-[#FF4D79]",
-    icon: Mail,
-  },
-];
 
 function ChannelCard({
   item,
@@ -142,7 +97,7 @@ function ChannelCard({
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: 0.1 + index * 0.07, ease: "easeOut" }}
-      className={`group relative rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:-translate-y-1 ${item.accent}`}
+      className={`group relative rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:-translate-y-1 text-start ${item.accent}`}
     >
       <motion.div
         className="pointer-events-none absolute inset-0"
@@ -194,7 +149,12 @@ function ChannelCard({
           <p className="font-mono text-[11px] uppercase tracking-wider text-white/45">
             {item.label}
           </p>
-          <p className="mt-1.5 text-base sm:text-lg font-semibold tracking-tight text-white break-all">
+          <p
+            dir={item.ltrValue ? "ltr" : undefined}
+            className={`mt-1.5 text-base sm:text-lg font-semibold tracking-tight text-white break-all ${
+              item.ltrValue ? "w-fit" : ""
+            }`}
+          >
             {item.value}
           </p>
           <p className="mt-1 text-xs text-white/50">{item.sub}</p>
@@ -205,7 +165,60 @@ function ChannelCard({
 }
 
 export function ContactView() {
+  const { t, isRtl } = useLanguage();
   const [coordsCopied, setCoordsCopied] = useState(false);
+  const BackArrow = isRtl ? ArrowRight : ArrowLeft;
+
+  const channels: ChannelItem[] = [
+    {
+      id: "phone",
+      label: t.contact.channels.phoneLabel,
+      value: "0930 234 0279",
+      copyValue: "09302340279",
+      sub: t.contact.channels.phoneSub,
+      href: "tel:+989302340279",
+      ltrValue: true,
+      accent: "hover:border-[#E0234E]/50",
+      iconBg: "bg-[#E0234E]/15 border-[#E0234E]/35 text-[#FF4D79]",
+      icon: Phone,
+    },
+    {
+      id: "telegram",
+      label: t.contact.channels.telegramLabel,
+      value: "@misiartist",
+      copyValue: "@misiartist",
+      sub: t.contact.channels.telegramSub,
+      href: "https://t.me/misiartist",
+      external: true,
+      ltrValue: true,
+      accent: "hover:border-[#38BDF8]/50",
+      iconBg: "bg-[#38BDF8]/15 border-[#38BDF8]/35 text-[#38BDF8]",
+      icon: TelegramIcon,
+    },
+    {
+      id: "linkedin",
+      label: t.contact.channels.linkedinLabel,
+      value: t.hero.fullName,
+      sub: t.contact.channels.linkedinSub,
+      href: "https://www.linkedin.com/in/misaq-babakhani-58abb9426/",
+      external: true,
+      accent: "hover:border-[#3B82F6]/50",
+      iconBg: "bg-[#3B82F6]/15 border-[#3B82F6]/35 text-[#60A5FA]",
+      icon: LinkedInIcon,
+    },
+    {
+      id: "email",
+      label: t.contact.channels.emailLabel,
+      value: "misaqbabakhani777@gmail.com",
+      copyValue: "misaqbabakhani777@gmail.com",
+      sub: t.contact.channels.emailSub,
+      href: "mailto:misaqbabakhani777@gmail.com",
+      ltrValue: true,
+      accent: "hover:border-[#E0234E]/50",
+      iconBg: "bg-[#E0234E]/15 border-[#E0234E]/35 text-[#FF4D79]",
+      icon: Mail,
+    },
+  ];
 
   function handleCopyCoords() {
     navigator.clipboard?.writeText(`${OFFICE_LAT}, ${OFFICE_LNG}`);
@@ -247,7 +260,7 @@ export function ContactView() {
         <div className="relative z-10 mx-auto mt-12 sm:mt-16 max-w-380 pb-6">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div>
+            <div className="text-start">
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -256,7 +269,7 @@ export function ContactView() {
               >
                 <span className="h-2 w-2 rounded-full bg-[#E0234E] shadow-[0_0_10px_#E0234E]" />
                 <span className="font-mono text-xs text-white/80">
-                  Direct Channels &amp; Office Location
+                  {t.contact.badge}
                 </span>
               </motion.div>
 
@@ -264,9 +277,11 @@ export function ContactView() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08 }}
-                className="mt-5 text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-white"
+                className={`mt-5 text-4xl sm:text-6xl font-semibold text-white ${
+                  isRtl ? "leading-[1.22]" : "tracking-[-0.03em]"
+                }`}
               >
-                Get in Touch
+                {t.contact.heading}
               </motion.h1>
 
               <motion.p
@@ -275,8 +290,7 @@ export function ContactView() {
                 transition={{ duration: 0.55, delay: 0.16 }}
                 className="mt-4 max-w-2xl font-mono text-sm sm:text-[15px] text-white/65 leading-relaxed"
               >
-                Have a product idea, enterprise platform, or fullstack system in
-                mind? Reach out directly or visit my office.
+                {t.contact.subheading}
               </motion.p>
             </div>
 
@@ -284,8 +298,8 @@ export function ContactView() {
               href="/"
               className="inline-flex h-11 w-fit items-center gap-2 rounded-xl bg-white/6 border border-white/10 px-5 text-sm font-medium text-white/85 transition-all duration-200 hover:bg-white/12 hover:text-white"
             >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Home
+              <BackArrow className="h-4 w-4" />
+              {t.contact.backHome}
             </Link>
           </div>
 
@@ -305,16 +319,16 @@ export function ContactView() {
           >
             {/* Top Office Info Header */}
             <div className="flex flex-wrap items-center justify-between gap-4 px-1">
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-3.5 text-start">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E0234E]/15 border border-[#E0234E]/35 text-[#FF4D79]">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
-                    Office Location
+                    {t.contact.officeTitle}
                   </h2>
                   <p className="mt-0.5 font-mono text-xs text-white/55">
-                    Tehran Province · Damavand
+                    {t.contact.officeRegion}
                   </p>
                 </div>
               </div>
@@ -323,17 +337,19 @@ export function ContactView() {
                 <button
                   type="button"
                   onClick={handleCopyCoords}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-black/55 border border-white/10 px-3.5 font-mono text-[11px] text-white/75 transition-colors hover:border-white/25 hover:text-white cursor-pointer"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-black/55 border border-white/10 px-3.5 font-code text-[11px] text-white/75 transition-colors hover:border-white/25 hover:text-white cursor-pointer"
                 >
                   {coordsCopied ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Coordinates Copied</span>
+                      <span className="font-mono text-emerald-400">
+                        {t.contact.coordsCopied}
+                      </span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5 text-white/50" />
-                      <span>35.68418° N, 52.02559° E</span>
+                      <span dir="ltr">35.68418° N, 52.02559° E</span>
                     </>
                   )}
                 </button>
@@ -345,7 +361,7 @@ export function ContactView() {
                   className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#E0234E] px-4 text-xs font-semibold text-white shadow-[0_0_20px_rgba(224,35,78,0.4)] transition-all hover:bg-[#FF3366]"
                 >
                   <Navigation className="h-3.5 w-3.5" />
-                  Get Directions
+                  {t.contact.getDirections}
                 </a>
 
                 <a
@@ -354,7 +370,7 @@ export function ContactView() {
                   rel="noreferrer"
                   className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/[0.06] border border-white/10 px-4 text-xs font-medium text-white/85 transition-colors hover:bg-white/[0.12] hover:text-white"
                 >
-                  Open Maps
+                  {t.contact.openMaps}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -379,9 +395,9 @@ export function ContactView() {
             <div className="flex items-center justify-between px-1 font-mono text-xs text-white/50">
               <span className="inline-flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
-                In-person meetings available by prior appointment
+                {t.contact.appointmentNote}
               </span>
-              <span className="hidden sm:inline text-white/35">
+              <span dir="ltr" className="hidden sm:inline font-code text-white/35">
                 GPS · 35.684179, 52.025590
               </span>
             </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -96,11 +97,13 @@ const dockItems: DockItemData[] = [
 ];
 
 export function SocialDock() {
+  const { t } = useLanguage();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [phoneHovered, setPhoneHovered] = useState(false);
 
   return (
     <motion.aside
+      dir="ltr"
       aria-label="Social Media and Direct Call Dock"
       initial={{ opacity: 0, x: -22 }}
       animate={{ opacity: 1, x: 0 }}
@@ -192,7 +195,7 @@ export function SocialDock() {
                         {item.label}
                       </p>
                       <p className="mt-1 font-mono text-[10px] text-white/55 leading-none">
-                        {item.sublabel}
+                        {item.id === "email" ? t.dock.directMessage : item.sublabel}
                       </p>
                     </div>
                     <ArrowUpRight className="h-3.5 w-3.5 text-white/40" />
@@ -251,7 +254,7 @@ export function SocialDock() {
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
               <div>
                 <p className="text-xs font-bold text-white leading-none">
-                  Call Directly Now
+                  {t.dock.callNow}
                 </p>
                 <p className="mt-1 font-mono text-xs font-semibold text-[#FF6B8B] leading-none">
                   0930 234 0279
