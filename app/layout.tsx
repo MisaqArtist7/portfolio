@@ -7,6 +7,7 @@ import {
 import { Footer } from "@/components/footer";
 import { PageLoader } from "@/components/page-loader";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import { SocialDock } from "@/components/social-dock";
 import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PageLoader />
           <ScrollProgress />
           <SocialDock />
+          <ScrollToTop />
           {children}
           <Footer />
         </LanguageProvider>
