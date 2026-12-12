@@ -265,7 +265,7 @@ export function HeroSection() {
             <Link
               href="/skills"
               aria-label={t.hero.showResume}
-              className="group relative block w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[460px] aspect-4/5 rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-all duration-500 hover:-translate-y-1 hover:border-[#E0234E]/50 hover:shadow-[0_28px_90px_rgba(224,35,78,0.28)]"
+              className="group relative block w-full max-w-[340px] sm:max-w-[400px] aspect-4/5 rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-all duration-500 hover:-translate-y-1 hover:border-[#E0234E]/50 hover:shadow-[0_28px_90px_rgba(224,35,78,0.28)]"
             >
               <div className="pointer-events-none absolute -inset-1 rounded-[30px] bg-linear-to-tr from-[#E0234E]/25 via-transparent to-white/10 opacity-70" />
 
@@ -278,9 +278,9 @@ export function HeroSection() {
                 alt="Misaq Babakhani — Software Engineer & Fullstack Specialist"
                 fill
                 priority
-                sizes="(max-width: 768px) 360px, 460px"
+                sizes="(max-width: 768px) 340px, 400px"
                 onLoad={() => setPortraitLoaded(true)}
-                className={`object-cover object-[50%_38%] scale-[1.28] origin-[50%_46%] contrast-[1.03] transition-all duration-700 ease-out group-hover:scale-[1.33] group-hover:brightness-75 ${
+                className={`object-cover object-[50%_22%] contrast-[1.03] transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:brightness-75 ${
                   portraitLoaded ? "opacity-100" : "opacity-0"
                 }`}
               />
