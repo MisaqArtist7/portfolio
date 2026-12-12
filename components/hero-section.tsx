@@ -55,7 +55,7 @@ export function HeroSection() {
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative mx-auto w-full min-h-[82vh] sm:min-h-[86vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] flex flex-col justify-between px-6 sm:px-14 py-6 sm:py-9"
+        className="relative mx-auto w-full min-h-[86vh] sm:min-h-[90vh] rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/[0.08] flex flex-col justify-between px-6 sm:px-14 py-7 sm:py-10"
         style={{
           backgroundColor: "#080204",
         }}
@@ -193,7 +193,7 @@ export function HeroSection() {
         <Navbar activePage="home" />
 
         {/* Main Hero Content + Portrait */}
-        <div className="relative z-10 my-auto mx-auto w-full max-w-380 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+        <div className="relative z-10 my-auto mx-auto w-full max-w-380 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
           {/* Primary Copy & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start">
             <motion.div
@@ -265,7 +265,7 @@ export function HeroSection() {
             <Link
               href="/skills"
               aria-label={t.hero.showResume}
-              className="group relative block w-full max-w-[320px] sm:max-w-90 aspect-4/5 rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-all duration-500 hover:-translate-y-1 hover:border-[#E0234E]/50 hover:shadow-[0_28px_90px_rgba(224,35,78,0.28)]"
+              className="group relative block w-full max-w-[340px] sm:max-w-[400px] aspect-4/5 rounded-[28px] overflow-hidden border border-white/15 bg-black/50 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-all duration-500 hover:-translate-y-1 hover:border-[#E0234E]/50 hover:shadow-[0_28px_90px_rgba(224,35,78,0.28)]"
             >
               <div className="pointer-events-none absolute -inset-1 rounded-[30px] bg-linear-to-tr from-[#E0234E]/25 via-transparent to-white/10 opacity-70" />
 
@@ -278,14 +278,14 @@ export function HeroSection() {
                 alt="Misaq Babakhani — Software Engineer & Fullstack Specialist"
                 fill
                 priority
-                sizes="(max-width: 768px) 320px, 360px"
+                sizes="(max-width: 768px) 340px, 400px"
                 onLoad={() => setPortraitLoaded(true)}
-                className={`object-cover object-[50%_24%] contrast-[1.04] saturate-[0.9] transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:brightness-75 ${
+                className={`object-cover object-[50%_22%] contrast-[1.03] transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:brightness-75 ${
                   portraitLoaded ? "opacity-100" : "opacity-0"
                 }`}
               />
 
-              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#080204]/90 via-[#080204]/15 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#080204]/75 via-transparent to-transparent" />
 
               {/* Hover Overlay: Show Resume CTA */}
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[3px] opacity-0 transition-all duration-300 group-hover:opacity-100">
