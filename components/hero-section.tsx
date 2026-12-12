@@ -280,7 +280,7 @@ export function HeroSection() {
                 priority
                 sizes="(max-width: 768px) 360px, 460px"
                 onLoad={() => setPortraitLoaded(true)}
-                className={`object-cover object-[50%_22%] contrast-[1.03] transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:brightness-75 ${
+                className={`object-cover object-[50%_38%] scale-[1.28] origin-[50%_46%] contrast-[1.03] transition-all duration-700 ease-out group-hover:scale-[1.33] group-hover:brightness-75 ${
                   portraitLoaded ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -306,8 +306,8 @@ export function HeroSection() {
                     {t.hero.yearsExp}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B82F6]/20 border border-[#3B82F6]/40 px-2.5 py-1 font-mono text-[10px] text-[#93C5FD]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/45 px-2.5 py-1 font-mono text-[10px] text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
                   {t.hero.available}
                 </span>
               </div>
